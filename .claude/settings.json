@@ -5,7 +5,8 @@
       "ClaudeInChromeDomain(www.printables.com)",
       "ClaudeInChromeDomain(us.store.bambulab.com)",
       "ClaudeInChromeDomain(www.amazon.com)",
-      "mcp__claude-in-chrome__tabs_create_mcp"
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "ClaudeInChromeDomain(web.descript.com)"
     ]
   }
 }
