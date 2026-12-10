@@ -54,6 +54,8 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     never-soldered — check the pads for old solder before redoing them. To do:
     resolder blue and black, strain-relieve the J3 pigtail, rerun `motor_poke`
     (expect VBATT sag), reflash `motor_test` for the trigger
+  - **2026-12-09:** red (J3-2) has now come off too — blue, red and black all off the
+    board, green still on. Resoldering all three per walkthrough steps 37–38, with strain relief
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
