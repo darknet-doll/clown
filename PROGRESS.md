@@ -40,6 +40,12 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     blower over serial with no trigger: sent a 3 s pulsed run and a 2 s steady run,
     both started and timed out cleanly on the XIAO side. Blower spin not yet confirmed
     by eye. **XIAO is on `motor_poke` now** — reflash `motor_test` before trigger tests
+  - **2026-12-09: blower did not run** on either poke, and **trigger doesn't work
+    either**. Added a VBATT readout to `motor_poke`: cell at the board **3.51 V**,
+    and it **does not sag at all** during pulsed or steady runs (min 3.504 V), so the
+    motor draws nothing. Trigger input stayed released throughout. Board power is
+    fine; both dead together points at the **J3 lead / bench joins** (J3 seating,
+    taped motor and microswitch joins) rather than Q1. Cell is getting low — charge it
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
