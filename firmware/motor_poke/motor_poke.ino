@@ -4,6 +4,12 @@
 // trigger: if the blower runs here but not in motor_test, the fault is on the
 // trigger side. Motor is off at boot and switches itself off after each run.
 //
+// Also reads VBATT from VSENSE (GPIO2, silk D0), same as vsense_probe, and
+// reports the lowest reading during each run:
+//   ~0 V             no cell at the board — no motor supply and no boost for U2
+//   steady under run motor is drawing nothing: open motor lead, Q1, or U2 2Y
+//   sags under run   motor is drawing current
+//
 // Commands (send one character, 115200 baud):
 //   p  pulsed run for 3 s — 5 Hz, 50%, kick + run duty, same as clown_arm.ino
 //   s  steady run for 2 s at the run duty
@@ -16,6 +22,7 @@
 constexpr uint8_t PIN_LED   = 10;  // silk D10, strip data — held low, strip unused
 constexpr uint8_t PIN_TRIG  = 3;   // silk D1, reported only
 constexpr uint8_t PIN_MOTOR = 4;   // silk D2, -> 74AHCT125 2A
+constexpr uint8_t PIN_VBAT  = 2;   // silk D0, VSENSE, half of VBATT
 
 constexpr uint8_t  MOTOR_RUN_DUTY  = 230;   // same as clown_arm.ino
 constexpr uint8_t  MOTOR_KICK_DUTY = 255;
@@ -31,11 +38,22 @@ constexpr uint16_t STEADY_RUN_MS = 2000;
 enum class Mode { Off, Pulsed, Steady };
 Mode     mode     = Mode::Off;
 uint32_t runStart = 0;
+uint32_t runMinMv = 0;
+
+// Average 16 reads; the divider is high impedance and C3 smooths it.
+static uint32_t vbattMv() {
+  uint32_t sum = 0;
+  for (int i = 0; i < 16; i++) sum += analogReadMilliVolts(PIN_VBAT);
+  return sum / 16 * 2;   // undo the 100k/100k divider
+}
 
 static void setMotor(uint8_t duty) { ledcWrite(PIN_MOTOR, duty); }
 
 static void stop(const char* why) {
   setMotor(0);
+  if (mode != Mode::Off)
+    Serial.printf("[%lu ms] lowest VBATT during run %lu mV\n",
+                  (unsigned long)millis(), (unsigned long)runMinMv);
   mode = Mode::Off;
   Serial.printf("[%lu ms] motor OFF (%s)\n", (unsigned long)millis(), why);
 }
@@ -62,10 +80,10 @@ void loop() {
     char c = Serial.read();
     if (c == '\r' || c == '\n') continue;
     if (c == 'p') {
-      mode = Mode::Pulsed; runStart = now;
+      mode = Mode::Pulsed; runStart = now; runMinMv = UINT32_MAX;
       Serial.printf("[%lu ms] motor PULSED for %u ms\n", (unsigned long)now, PULSED_RUN_MS);
     } else if (c == 's') {
-      mode = Mode::Steady; runStart = now;
+      mode = Mode::Steady; runStart = now; runMinMv = UINT32_MAX;
       setMotor(MOTOR_KICK_DUTY);
       Serial.printf("[%lu ms] motor STEADY for %u ms\n", (unsigned long)now, STEADY_RUN_MS);
     } else {
@@ -86,10 +104,13 @@ void loop() {
     else setMotor(held < MOTOR_KICK_MS ? MOTOR_KICK_DUTY : MOTOR_RUN_DUTY);
   }
 
+  uint32_t mv = vbattMv();
+  if (mode != Mode::Off && mv < runMinMv) runMinMv = mv;
+
   static uint32_t lastReport = 0;
   if (now - lastReport >= 1000) {
-    Serial.printf("[%lu ms] mode %d, trig raw %d\n", (unsigned long)now,
-                  (int)mode, digitalRead(PIN_TRIG) == LOW);
+    Serial.printf("[%lu ms] mode %d, trig raw %d, VBATT %lu mV\n", (unsigned long)now,
+                  (int)mode, digitalRead(PIN_TRIG) == LOW, (unsigned long)mv);
     lastReport = now;
   }
   delay(5);
