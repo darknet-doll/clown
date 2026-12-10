@@ -47,10 +47,13 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     fine; both dead together points at the **J3 lead / bench joins** (J3 seating,
     taped motor and microswitch joins) rather than Q1. Cell is getting low — charge it
   - **2026-12-09: found it** — J3 pigtail at the board end: only **red (J3-2)** and
-    **green (J3-3)** are soldered. **Blue (J3-1, M+) and black (J3-4, GND) are not**,
+    **green (J3-3)** are attached. **Blue (J3-1, M+) and black (J3-4, GND) are not**,
     which explains both faults (no motor supply, no trigger return). J3 plug and crimps
-    checked fine. To do: solder blue and black, then rerun `motor_poke` (expect VBATT sag)
-    and reflash `motor_test` for the trigger
+    checked fine. Walkthrough step "J3" solders all four (each "now"), and the 10-31
+    bench run needed both, so these most likely **came loose since 10-31**, not
+    never-soldered — check the pads for old solder before redoing them. To do:
+    resolder blue and black, strain-relieve the J3 pigtail, rerun `motor_poke`
+    (expect VBATT sag), reflash `motor_test` for the trigger
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
