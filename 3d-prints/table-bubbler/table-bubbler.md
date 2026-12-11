@@ -1,4 +1,4 @@
-# Table Bubbler — v0 (not yet designed)
+# Table Bubbler — v1 (test coupons)
 
 A tabletop bubble machine, theme **inferno**, shaped as a dripping pixel heart. The
 kit's blower head fires through the hole in the heart, pointing forwards; everything else
@@ -118,10 +118,24 @@ downloaded files stay out of git, like the bubble gun's.
   on row 2   <- a pixel circle, still clear of the ring's sweep
 - Drips: 5 wide pixel columns with a 10 bead; on the face from the hole's lower rim,
   and hanging below the silhouette joined to it   <- nothing floats
-- Print face-down, no supports; colour skin in the first 0.8 only (crimson, shade,
-  highlight, lava drips), body one colour   <- least AMS purge; face is the plate side
+- Print face-down, no supports   <- face is the plate side, every pixel wall vertical
+- **All one red**   <- darknetdoll 2026-12-11 ("everything will just be in red"). Was: a
+  colour skin in the first 0.8 (crimson, shade, highlight, lava). Detail is now
+  **engraved** into the face instead: pixel grooves 1.2 wide × 0.6 deep on the cell
+  edges, drips 1.0 deep   <- 1.2 is just over the house stroke floor (1.15); face-down
+  recesses print as short bridges, no supports. Readability checked by the v1 heart coupon
 - 0.4 chamfer on the hole's face edge   <- elephant's foot would tighten the hole at the face
 - Bottle stands **beside** the blower, not behind it   <- r3 plan: hose ~72, the kit's own length
+- **Blower plate:** the blower sits in a separate flat plate, printed face-down so its
+  bore is vertical, that slots into the box front   <- a bore through a box wall printed
+  upright would be a horizontal Ø 39 hole needing support; bubble-housing v3 failed on
+  this bore. Tested by the v1 bore coupon
+- Blower bore (v1 coupon): lip Ø 37.6 × 13.55 from the face, main Ø 39.4 behind   <- 37.6:
+  clip coupon 1 held the ring best (2026-10-08); 39.4 and 13.55: the gun's pocket, which
+  fits this head. Nipple groove 6.5 wide to r 22.2, from 1.3 behind the face, open to the
+  back   <- gun groove 6 / r 21.9 plus 0.5 / 0.3 margin; open so the head slides in from
+  behind. Side relief slots 3.8 wide to r 22.7 at ~1:30 and ~7:30 from 14.25   <- the gun
+  has them; purpose unknown, so they're cleared. 0.4 chamfer on the face edge
 - **Print-easy geometry over sculpting:** square-ish mouth opening, lava cracks and
   openings as flat cuts, flat faces where a sculpt would curve   <- darknetdoll
   2026-12-11
@@ -133,7 +147,23 @@ downloaded files stay out of git, like the bubble gun's.
 
 ## Print Settings
 
-None yet.
+v1 (suggested, not yet printed): red, the same material the final parts will use (PETG
+suggested for anything the solution reaches, as the pod), 0.4 nozzle, 0.2 layers,
+3 walls, 15% infill. Files from `export_v1.py`; preview
+`versions/table-bubbler-v1-coupons-preview.png`.
+
+| File | Orientation | Supports |
+|---|---|---|
+| `versions/table-bubbler-v1-bore-coupon.stl` | As exported: face on the bed, arrow (12:00, the nipple) on top | None. 64 × 64 × 26 |
+| `versions/table-bubbler-v1-heart-coupon.stl` | As exported: face on the bed | None. 50 × 50 × 4, a corner of the heart round the hole |
+
+What to check:
+
+- **Bore coupon:** the kit head goes in from the back (arrow side), nipple up into the
+  groove, and the ring seats in the lip and holds without a tool. Nothing binds at the
+  side slots. The hose still pushes onto the nipple with the head seated
+- **Heart coupon:** the stepped hole edge is crisp; the 0.6 grooves and 1.0 drip read
+  in red from a metre away; the face side is flat (no elephant's foot at the hole)
 
 ## Log
 
@@ -196,4 +226,7 @@ None yet.
   under a printed button cap?
 - **Footprint limit** on the table: UNKNOWN
 - **Strip:** how many pixels, and where (flame panels, a ring round the nozzle)?
-- **Material:** translucent PETG for lit parts; colour for the rest UNKNOWN
+- **Material:** red, which type (PLA or PETG) and which red? Translucent red would let
+  the LEDs inside glow through the heart while staying all red
+- **How the heart attaches to the blower plate / box front:** UNKNOWN (clips, magnets,
+  or screws from behind)

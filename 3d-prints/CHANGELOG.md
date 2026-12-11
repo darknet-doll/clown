@@ -338,4 +338,5 @@ Spec and log: [table-bubbler/table-bubbler.md](table-bubbler/table-bubbler.md)
 
 | Version | Date | Status | Files |
 |---|---|---|---|
-| v0 | 2026-12-11 | Part file only: layout, constraints and open questions. Nothing exported | — |
+| v1 | 2026-12-11 | Current. Two test coupons: the flat blower plate's bore, and a corner of the all-red pixel heart. Not yet printed | `versions/table-bubbler-v1-{bore,heart}-coupon.stl` |
+| v0 | 2026-12-11 | Part file only: layout, constraints and open questions. Concepts r1–r4 in `concepts/` | — |
