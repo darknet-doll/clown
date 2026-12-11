@@ -78,9 +78,16 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     **J3 fault closed.** XIAO is on `motor_test`
   - **2026-12-11: flashed `firmware/table_bubbler`** (MAC checked, upload verified).
     No `secrets.h`, so it runs its own WiFi **bubbler-setup** → `http://192.168.4.1/`
-    (Fire 1 s / Fire 3 s / Stop); boot log confirmed the network up. Not yet fired
-    from the page. **XIAO is on `table_bubbler` now** — reflash `motor_test` or
-    `clown_arm` for costume use. First cable tried was charge-only (red LED, no USB device)
+    (Fire 1 s / Fire 3 s / Stop); boot log confirmed the network up. **XIAO is on
+    `table_bubbler` now** — reflash `motor_test` or `clown_arm` for costume use.
+    First cable tried was charge-only (red LED, no USB device)
+  - **2026-12-11: on home WiFi** — `secrets.h` (gitignored) set to The Haus. First try
+    timed out: the router is at about −70 dBm and the sketch's 8.5 dBm transmit power
+    was too weak to be heard. A scan saw The Haus on 2.4 GHz (ch 6/11, WPA2/WPA3), a
+    full-power join test got an IP. Fix: low power only on the sketch's own network.
+    Reflashed: **joined, `http://bubbler.local/` (10.0.0.172) answers from the Mac**.
+    Weak signal for its distance, and only 3 networks seen — check the antenna is clicked on.
+    Not yet fired from the page (rocker was off, `cell_present: false`)
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
