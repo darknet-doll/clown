@@ -332,11 +332,12 @@ Spec and log: [cuff-ruffle/cuff-ruffle.md](cuff-ruffle/cuff-ruffle.md)
 
 ## Table bubbler
 
-Tabletop bubble machine, inferno theme: blower head at the front, a box behind it
-holding the bottle and the sealed pod. Fired over WiFi.
+Tabletop bubble machine, inferno theme: blower head in a pixel heart at the front, a
+box behind it holding the sealed pod, the bottle outside. Fired over WiFi.
 Spec and log: [table-bubbler/table-bubbler.md](table-bubbler/table-bubbler.md)
 
 | Version | Date | Status | Files |
 |---|---|---|---|
-| v1 | 2026-12-11 | Current. Two test coupons: the flat blower plate's bore, and a corner of the all-red pixel heart. Not yet printed | `versions/table-bubbler-v1-{bore,heart}-coupon.stl` |
+| v2 | 2026-12-11 | Current. Full build: the pixel heart holding the blower in the v1 bore, the box it slots into (pod under the blower, bottle outside), and a drip tray. Not yet printed | `versions/table-bubbler-v2-{heart,box,tray}.stl` |
+| v1 | 2026-12-11 | Two test coupons: the blower bore, and a corner of the pixel heart. Printed in purple: bore fit passed | `versions/table-bubbler-v1-{bore,heart}-coupon.stl` |
 | v0 | 2026-12-11 | Part file only: layout, constraints and open questions. Concepts r1–r4 in `concepts/` | — |

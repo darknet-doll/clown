@@ -1,4 +1,4 @@
-# Table Bubbler — v1 (test coupons)
+# Table Bubbler — v2 (full build, not yet printed)
 
 A tabletop bubble machine, theme **inferno**, shaped as a dripping pixel heart. The
 kit's blower head fires through the hole in the heart, pointing forwards; everything else
@@ -100,22 +100,47 @@ downloaded files stay out of git, like the bubble gun's.
 - **Bottle stays outside the box**   <- darknetdoll 2026-12-11. Was: inside the cavity,
   beside the blower. Keeps solution and refill spills away from the pod; the box
   shrinks to blower + pod
-- Cavity: blower body + pod footprint plus slack all round. Slack: UNKNOWN (proposed 10)
+- Cavity (v2): inner 64.4 wide (the cradle + 0.2 a side; pod is 57.6) × 100 deep; walls
+  5 (they carry the rib grooves), back 3, floor 3, open top. Outside 74.4 × 105.8 × 150
+- Pod on the floor **under the blower**, long axis front to back, 15 clear in front of
+  it for the leads to bend   <- the blower axis is 120 up, the pod is 42 tall
+- Rocker: a 44 × 44 window in the back wall, floor up   <- not aligned to the rocker's
+  exact spot; the pod's end shows through it
 - Pod held by Velcro through its own two lid strap channels to the floor, not by
   walls   <- uses what the pod already has
 - Floor drains: a hole at the low point, so a drip that gets in runs out instead of
   pooling round the pod
-- Drip tray stays: it's under the head, outside the cavity
+- Drip tray stays: it's under the head, outside the cavity. v2: 150 × 60 × 12, walls 2,
+  loose, stops 2 short of the box
 - **Look: a dripping pixel heart, pixel-art shading.** r3 option 2   <- darknetdoll
   2026-12-11 ("let's go with recommended"), after the creepy doll (r1) and round
   hearts (r2). Renders: `concepts/show_r4.py`
 - Heart: the house 7×6 HEART map, used exactly (hexcode-aesthetic), 20 cells =
   140 × 120, 18 thick   <- 20 is the smallest cell that fits the Ø 45 hole inside the
   heart with material above and below it
-- Heart is a cosmetic facade on the box front; the **box front wall holds the
-  blower**   <- keeps the heart thin (short hose) and swappable without touching the blower
-- Hole: stepped 5 sub-pixels that together contain the full Ø 45 clearance, centred
-  on row 2   <- a pixel circle, still clear of the ring's sweep
+- **The heart holds the blower** (v2): the v1 bore runs through the heart, and a
+  cradle block behind it (64 × 60, rows 1–3, to 51.6 behind the face) holds the whole
+  head. One print, face-down   <- v2 2026-12-11. Was: heart as a facade on a separate
+  blower plate in the box front. With the bottle outside, a thin heart no longer
+  shortens the hose, and one part removes the heart-to-plate fixing (was Open)
+- **Ring sits at the heart's face**, exactly as in the v1 bore coupon   <- v1: wheel
+  turns without rubbing, hose pushes on, with the lip at the face. Was: ring 18 back
+  behind a Ø 45 stepped hole, whose clearance was our guess
+- Stepped pixel hole kept as an **engraved frame**: a 1.2 × 0.6 groove on the stepped
+  5-sub-pixel outline round the bore, centred on row 2   <- keeps the pixel-circle look
+  without a recess (a recessed annulus would print as a cantilever round the bore)
+- Cradle: open over the top from 8:30 to 12:30 behind the heart, and a 22.7 recess there
+  from 8 behind the face   <- the gun's air slots (rows ~9:20, ~11:40) and top recess
+  sit here; keeps the blower's intake open, and the hose leaves straight up. Still
+  wraps 240°, so the head can't lift out
+- Cradle length 51.6 behind the face   <- the gun's pocket depth; head 52.01 stands 0.4
+  proud. v1's 26 held the head "mostly"
+- **Heart slots into the box:** two side ribs on the cradle (3 out, 24–30 behind the
+  face, bottoms chamfered 45° for printing) drop into open-topped grooves in the box's
+  side walls, 0.2 clearance, and rest on the groove bottoms and the low front wall
+  <- darknetdoll's "slot it all in"; no screws
+- Bore axis 120 above the table   <- hanging drips end at 19, clear of the 12 tray. Box
+  top at 150, the cradle's top, hidden behind heart rows 0–1
 - Drips: 5 wide pixel columns with a 10 bead; on the face from the hole's lower rim,
   and hanging below the silhouette joined to it   <- nothing floats
 - Print face-down, no supports   <- face is the plate side, every pixel wall vertical
@@ -124,14 +149,13 @@ downloaded files stay out of git, like the bubble gun's.
   **engraved** into the face instead: pixel grooves 1.2 wide × 0.6 deep on the cell
   edges, drips 1.0 deep   <- 1.2 is just over the house stroke floor (1.15); face-down
   recesses print as short bridges, no supports. Readability checked by the v1 heart coupon
-- 0.4 chamfer on the hole's face edge   <- elephant's foot would tighten the hole at the face
+- 0.4 chamfer on the bore's face edge   <- elephant's foot would tighten the bore at the face
 - Hose leaves the box through a **generous open-topped slot** in the box wall nearest
   the bottle, deep enough for any bottle height   <- darknetdoll 2026-12-11: it all sits
-  on the table, so the hose exit doesn't need sizing to the bottle; drop-in, no threading
-- **Blower plate:** the blower sits in a separate flat plate, printed face-down so its
-  bore is vertical, that slots into the box front   <- a bore through a box wall printed
-  upright would be a horizontal Ø 39 hole needing support; bubble-housing v3 failed on
-  this bore. Tested by the v1 bore coupon
+  on the table, so the hose exit doesn't need sizing to the bottle; drop-in, no threading.
+  v2: 24 wide, from 110 up, in **both** side walls so the bottle can go either side
+- Bore printed vertical (heart face-down)   <- a bore through a wall printed upright
+  would be a horizontal Ø 39 hole needing support; bubble-housing v3 failed on this bore
 - Blower bore (v1 coupon): lip Ø 37.6 × 13.55 from the face, main Ø 39.4 behind   <- 37.6:
   clip coupon 1 held the ring best (2026-10-08); 39.4 and 13.55: the gun's pocket, which
   fits this head. Nipple groove 6.5 wide to r 22.2, from 1.3 behind the face, open to the
@@ -149,7 +173,22 @@ downloaded files stay out of git, like the bubble gun's.
 
 ## Print Settings
 
-v1 (suggested, not yet printed): red, the same material the final parts will use (PETG
+v2 (suggested, not yet printed): all one red, same material choice as below (PETG
+suggested), 0.4 nozzle, 0.2 layers, 3 walls, 15% infill. Files from `export_v2.py`;
+renders from `render_v2.py`: `versions/table-bubbler-v2-{assembled,exploded,plates}.png`.
+
+| File | Orientation | Supports | Size |
+|---|---|---|---|
+| `versions/table-bubbler-v2-heart.stl` | As exported: face on the bed, cradle up | None | 140 × 151 × 51.6 |
+| `versions/table-bubbler-v2-box.stl` | As exported: upright, open top up | None (rocker window top bridges 44) | 74.4 × 105.8 × 150 |
+| `versions/table-bubbler-v2-tray.stl` | As exported | None | 150 × 60 × 12 |
+
+What to check: the heart's ribs drop into the box's grooves and it sits level; the
+head goes into the cradle from the back and the hose pushes on through the open top;
+**run the motor**: bubbles at the usual rate with the cradle round the head; the pod
+fits under the blower with its leads bent; the rocker reaches through the back.
+
+v1 (printed in purple 2026-12-11, see Log): red, the same material the final parts will use (PETG
 suggested for anything the solution reaches, as the pod), 0.4 nozzle, 0.2 layers,
 3 walls, 15% infill. Files from `export_v1.py`; preview
 `versions/table-bubbler-v1-coupons-preview.png`.
@@ -251,5 +290,10 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 - **Strip:** how many pixels, and where (flame panels, a ring round the nozzle)?
 - **Material:** red, which type (PLA or PETG) and which red? Translucent red would let
   the LEDs inside glow through the heart while staying all red
-- **How the heart attaches to the blower plate / box front:** UNKNOWN (clips, magnets,
-  or screws from behind)
+- **Bottle height vs the head (v2):** the cap must sit at or below the blower head;
+  v2 puts the axis 120 above the table. A taller bottle means a taller box (raise `H`
+  in `export_v2.py`) or the bottle on a lower surface
+- **Head backing out of the cradle:** nothing stops it but friction (the lip stops it
+  going forward). If it creeps back when running, add a screwed back stop
+- **Intake under the cradle:** the open top sector follows the gun's air slots, but the
+  motor hasn't run in a printed holder yet
