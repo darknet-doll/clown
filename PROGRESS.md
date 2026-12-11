@@ -62,8 +62,10 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
   - **2026-12-10: blower works again** — J3 fully reattached, cell + SW1 in, `motor_poke`:
     pulsed and steady runs both confirmed by eye. Cell **3.51 V** idle, about
     **3.43 V** on the steady run, lowest dip **3.04 V** — close to the
-    3.0 V cutoff, so charge it. **Reflashed `motor_test`**, upload verified;
-    trigger-fires-blower run still to do
+    3.0 V cutoff, so charge it. **Reflashed `motor_test`**, upload verified
+  - **2026-12-10: trigger fires the blower** — 6 clean press/release pairs on
+    `motor_test` (0.7–2.0 s holds), no bounce, no resets; confirmed by eye.
+    **J3 fault closed.** XIAO is on `motor_test`
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
