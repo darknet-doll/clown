@@ -157,7 +157,8 @@ suggested for anything the solution reaches, as the pod), 0.4 nozzle, 0.2 layers
 | `versions/table-bubbler-v1-bore-coupon.stl` | As exported: face on the bed, arrow (12:00, the nipple) on top | None. 64 × 64 × 26 |
 | `versions/table-bubbler-v1-heart-coupon.stl` | As exported: face on the bed | None. 50 × 50 × 4, a corner of the heart round the hole |
 
-What to check:
+What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
+(from `render_v1_test_card.py`), with a box for the numbers to send back.
 
 - **Bore coupon:** the kit head goes in from the back (arrow side), nipple up into the
   groove, and the ring seats in the lip and holds without a tool. Nothing binds at the
@@ -167,7 +168,8 @@ What to check:
 
 ## Log
 
-None yet.
+- 2026-12-11 | v1 coupons (bore + heart) | printed by darknetdoll; material, colour and
+  settings actually used not recorded | results pending (test card) | —
 
 ## Open
 
