@@ -3,6 +3,16 @@
 Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
 [Pod PCB Build](https://claude.ai/artifact/EFubpZgKECGwYLr3vCSfxH) walkthrough.
 
+## Table bubbler — updated 2026-12-11
+
+- **`firmware/table_bubbler` written, not yet flashed.** The pod board as a tabletop
+  machine fired over WiFi (`/fire?ms=N` on `bubbler.local`); the palm switch still
+  fires it by hand; every run is capped at 10 s. Compiles for XIAO_ESP32C3
+- `fire.py` in the same folder stands in for the photo-booth Pi from the Mac
+- Before flashing: fit the XIAO's antenna, write `secrets.h`, check the MAC is
+  `ac:27:6e:7c:d7:2c`. The XIAO is still on `motor_test` until then
+- `clown_arm` unchanged
+
 ## Arm 1 — updated 2026-12-10
 
 ### Done
