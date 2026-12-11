@@ -172,12 +172,17 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
   settings not recorded | **bore: the kit head goes in from the back by hand and sits**
   (darknetdoll: "fit I think", 3 photos). The 37.6 lip / 39.4 main bore takes the head
   that bubble-housing v3's single bore refused. Heart: pixel grooves and stepped edge
-  show clearly in purple close up. Not yet checked: ring flush with the face, shake
-  test, hose on with the head seated, wand wheel turning without rubbing, caliper
-  numbers, detail at 1 m in red | partial pass
+  show clearly in purple close up. Card checks (darknetdoll): **ring not quite flush**
+  with the face (which way and how much: not yet known); **shake test: head mostly
+  stays**; **hose pushes on with the head seated: yes**; **wand wheel turns without
+  rubbing: yes**. Not yet: caliper numbers, detail at 1 m in red | partial pass
 
 ## Open
 
+- **v1 bore coupon follow-ups:** is the ring proud of the face or sunk behind it, and by
+  how much? When the head comes loose in the shake test, does it drop out the front or
+  slide out the back? These decide whether v2 moves the 13.55 step, tightens the 37.6
+  lip, or leaves the bore alone and holds the head from behind in the box
 - **Head tilt:** fixed, or a pivot with detents at 0 / 15 / 30 / 45°? Recommended
   15–20° up (more time in the air, drips still fall forward), unconfirmed
 - **Head holder:** reprint the gun's front housing in its **original** clocking
