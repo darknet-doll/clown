@@ -66,6 +66,11 @@ switch the partition scheme to **Minimal SPIFFS (1.9MB APP with OTA)**.
 
 ## The Pi, later
 
+**Hooked up (2026-12-11):** the Photobooth repo's `software/booth/bubbler.py` fires
+the bubbler at every shutter, from a thread, in every booth (attached in
+`PhotoboothApp.run`). `BOOTH_BUBBLER=off` disables it, `BOOTH_BUBBLER=<host>` points
+it elsewhere, `BOOTH_BUBBLER_MS` sets the run (default 3000). Not yet run on the Pi.
+
 Same call, same file: copy `fire.py` across (stdlib only) and run it from the photo
 hook, or one line of Python:
 
