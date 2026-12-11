@@ -122,11 +122,24 @@ def extrude_side(profile_xz, half_w):
 
 
 # ---------------------------------------------------------------- the head
-def add_head(pl, hair):
+def add_head(pl, hair, mouth=True):
     face = ellipsoid((HX, 0, HZ), (RX, RY, RZ))
-    face = keep_cells(face, lambda p: ~in_mouth(p) & ~in_eye(p))
+    face = keep_cells(face, lambda p: (~in_mouth(p) if mouth else True) & ~in_eye(p))
     matte(pl, face, PORCELAIN, spec=0.45)
+    if not mouth:  # stitched shut
+        line = np.array([(front_x(y, MOUTH_Z + 6, 0.7), y, MOUTH_Z + 6) for y in np.linspace(-14, 14, 15)])
+        matte(pl, tube(line, 0.9), "#2a0a0c")
+        for y in np.linspace(-12, 12, 6):
+            st = np.array([(front_x(y, z, 0.9), y, z) for z in (MOUTH_Z + 1, MOUTH_Z + 11)])
+            matte(pl, pv.Line(st[0], st[1]).tube(radius=0.8), "#2a0a0c")
+        add_head_rest(pl, hair)
+        return
 
+    add_mouth(pl)
+    add_head_rest(pl, hair)
+
+
+def add_mouth(pl):
     # Mouth: dark throat, lips, the kit's wand wheel a few mm inside.
     mx = front_x(0, MOUTH_Z)
     throat = pv.Cylinder(center=(mx - 18, 0, MOUTH_Z), direction=(1, 0, 0),
@@ -144,6 +157,8 @@ def add_head(pl, hair):
                        inner=0, outer=3.4, normal=(1, 0, 0), c_res=24)
         matte(pl, hole, "#2a2624")
 
+
+def add_head_rest(pl, hair):
     # Eyes: hollow sockets, a red ember deep in each.
     for s in (-1, 1):
         ex = front_x(s * EYE_Y, EYE_Z)
