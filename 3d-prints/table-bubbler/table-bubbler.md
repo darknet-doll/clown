@@ -125,8 +125,9 @@ downloaded files stay out of git, like the bubble gun's.
   edges, drips 1.0 deep   <- 1.2 is just over the house stroke floor (1.15); face-down
   recesses print as short bridges, no supports. Readability checked by the v1 heart coupon
 - 0.4 chamfer on the hole's face edge   <- elephant's foot would tighten the hole at the face
-- Hose leaves the box through an open-topped notch in the box wall nearest the bottle
-  <- bottle outside; a notch lets the hose drop in, no threading
+- Hose leaves the box through a **generous open-topped slot** in the box wall nearest
+  the bottle, deep enough for any bottle height   <- darknetdoll 2026-12-11: it all sits
+  on the table, so the hose exit doesn't need sizing to the bottle; drop-in, no threading
 - **Blower plate:** the blower sits in a separate flat plate, printed face-down so its
   bore is vertical, that slots into the box front   <- a bore through a box wall printed
   upright would be a horizontal Ø 39 hole needing support; bubble-housing v3 failed on
@@ -192,8 +193,8 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 - **Power:** keep the cell in the pod (charging = open the pod), or mains? Mains
   changes the board, not just the box. Never feed the motor from the Pi's 5V pin
 - **Bottle (needed before any CAD):** Ø or W × D, height with the kit cap on, and
-  where the hose leaves the cap. Outside the box it sets the hose run and the notch
-  height, not the cavity
+  where the hose leaves the cap. Outside the box it only sets the hose run and the
+  cap-below-head check, not the cavity or the hose slot
 - **Where outside the bottle stands:** proposed beside the box, tucked behind one of the
   heart's lobes so it's hidden from the front. Its cap must stay at or below the head
 - **Hose run with the bottle outside:** the r3 ~72 assumed the bottle inside beside the
