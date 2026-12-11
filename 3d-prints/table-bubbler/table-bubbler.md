@@ -82,7 +82,7 @@ downloaded files stay out of git, like the bubble gun's.
 - **Drips must not reach the electronics:** the pod sits furthest back and above
   the drip path; drips fall off the front lip into a tray
 - **Feed hose cap-to-nipple ≤ ~70 mm** (the kit's known-good length) until a longer
-  hose is tested. The bottle sits right behind and close to the head
+  hose is tested. The bottle sits as close to the head as it can
 - **Bottle cap at or below the head:** a bottle above the head siphons and dribbles
   after the motor stops
 - **Rocker (SW1) reachable from outside** without opening anything
@@ -95,15 +95,15 @@ downloaded files stay out of git, like the bubble gun's.
 - Blower points **forwards**, box behind it   <- darknetdoll 2026-12-11
 - Pod: pod housing v9 as-is, inside the back of the box   <- reuses a sealed, tested
   layout; the shell is costume, not sealing
-- Box: **one open cavity, no internal dividers**; pod and bottle drop in from the
-  top   <- darknetdoll 2026-12-11: "slot it all in". The pod is already sealed, so
-  a wall between it and the bottle protects nothing
-- Cavity: pod + bottle footprint plus slack all round. Slack: UNKNOWN (proposed 10)
+- Box: **one open cavity, no internal dividers**; the pod drops in from the top
+  <- darknetdoll 2026-12-11: "slot it all in"
+- **Bottle stays outside the box**   <- darknetdoll 2026-12-11. Was: inside the cavity,
+  beside the blower. Keeps solution and refill spills away from the pod; the box
+  shrinks to blower + pod
+- Cavity: blower body + pod footprint plus slack all round. Slack: UNKNOWN (proposed 10)
 - Pod held by Velcro through its own two lid strap channels to the floor, not by
   walls   <- uses what the pod already has
-- Bottle located by a shallow ring on the floor (a cup, not a wall)   <- stops it
-  sliding against the hose; size waits on the bottle
-- Floor drains: a hole at the low point, so a refill spill runs out instead of
+- Floor drains: a hole at the low point, so a drip that gets in runs out instead of
   pooling round the pod
 - Drip tray stays: it's under the head, outside the cavity
 - **Look: a dripping pixel heart, pixel-art shading.** r3 option 2   <- darknetdoll
@@ -125,7 +125,8 @@ downloaded files stay out of git, like the bubble gun's.
   edges, drips 1.0 deep   <- 1.2 is just over the house stroke floor (1.15); face-down
   recesses print as short bridges, no supports. Readability checked by the v1 heart coupon
 - 0.4 chamfer on the hole's face edge   <- elephant's foot would tighten the hole at the face
-- Bottle stands **beside** the blower, not behind it   <- r3 plan: hose ~72, the kit's own length
+- Hose leaves the box through an open-topped notch in the box wall nearest the bottle
+  <- bottle outside; a notch lets the hose drop in, no threading
 - **Blower plate:** the blower sits in a separate flat plate, printed face-down so its
   bore is vertical, that slots into the box front   <- a bore through a box wall printed
   upright would be a horizontal Ø 39 hole needing support; bubble-housing v3 failed on
@@ -191,7 +192,16 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 - **Power:** keep the cell in the pod (charging = open the pod), or mains? Mains
   changes the board, not just the box. Never feed the motor from the Pi's 5V pin
 - **Bottle (needed before any CAD):** Ø or W × D, height with the kit cap on, and
-  where the hose leaves the cap
+  where the hose leaves the cap. Outside the box it sets the hose run and the notch
+  height, not the cavity
+- **Where outside the bottle stands:** proposed beside the box, tucked behind one of the
+  heart's lobes so it's hidden from the front. Its cap must stay at or below the head
+- **Hose run with the bottle outside:** the r3 ~72 assumed the bottle inside beside the
+  blower. Outside, past the box wall, it grows by about the wall plus the gap: estimate
+  ~90–110 mm, depending on the bottle and how narrow the box is. Over the kit's 50–70, so
+  the **150 mm hose test (BUILD step 7) is now needed** before the box is drawn
+- **Bottle locator outside:** a printed cup or a tab off the box base, so the bottle
+  can't drift and pull the hose? UNKNOWN
 - **Concept r1 renders** (`concepts/doll_r1.py`, blockouts, not CAD): 1 bob + compact
   box, 2 bob + toy chest, 3 bonnet + toy chest, 4 bonnet + dress, 5 layout cutaway;
   `concepts/doll-r1-sheet.png` shows 1–4
