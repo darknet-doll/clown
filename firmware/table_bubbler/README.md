@@ -8,7 +8,10 @@ firmware is untouched.
   by itself
 - The palm microswitch still works as a manual fire button
 - Every run is capped at **10 s** (`MAX_RUN_MS`), however it started
-- Optional strip on J2: ember glow at idle, white-hot comet cooling to red on fire.
+- Optional strip on J2: ember glow at idle; on fire the whole strip flares and a
+  white-hot comet runs along it, cooling to red. Set for the full 300-LED roll
+  (`NUM_LEDS`) with strip current capped at 0.8 A — trim to the real count so the
+  comet lands on the last pixel.
   Battery status shows **blue** on pixel 0 (red would vanish into the theme)
 
 ## Before flashing

@@ -77,7 +77,13 @@ constexpr uint8_t  MOTOR_PWM_BITS  = 8;
 // nozzle. With nothing on J2 the data line just goes nowhere — harmless.
 // Inferno look: embers at idle, a white-hot comet cooling to deep red as it
 // travels to the nozzle, an orange flare on release.
-constexpr int      NUM_LEDS        = 8;
+// Length unknown (cut from the 300-LED roll), so drive the whole roll: data for
+// pixels past the end of a shorter piece just goes nowhere. Trim to the real
+// count once known so the comet lands on the last pixel.
+constexpr int      NUM_LEDS        = 300;
+// Strip current cap. 300 px at full white is ~18 A; the MT3608 on one cell
+// manages ~1 A at 5 V, less with the blower running. FastLED dims to fit.
+constexpr uint32_t STRIP_LIMIT_MA  = 800;
 constexpr uint8_t  MAX_BRIGHTNESS  = 180;
 constexpr uint8_t  IDLE_BRIGHTNESS = 40;
 constexpr uint16_t COMET_TRAVEL_MS = 250;   // match the blower's spin-up
@@ -239,6 +245,12 @@ static void renderIdle() {
 static void renderFiring() {
   uint32_t now = millis();
   fadeToBlackBy(leds, NUM_LEDS, COMET_FADE);
+  // Whole strip flares while firing, so a long strip reads as fire and not as
+  // one fast speck. The comet rides on top.
+  for (int i = 0; i < NUM_LEDS; i++) {
+    uint8_t heat = 90 + scale8(inoise8(i * 40, now / 2), 110);   // red to yellow
+    leds[i] |= HeatColor(heat);
+  }
   if (now - cometStart >= COMET_REPEAT_MS) cometStart = now;
 
   uint32_t age = now - cometStart;
@@ -453,6 +465,7 @@ void setup() {
 
   FastLED.addLeds<WS2812B, PIN_LED, GRB>(leds, NUM_LEDS);
   FastLED.setBrightness(MAX_BRIGHTNESS);
+  FastLED.setMaxPowerInVoltsAndMilliamps(5, STRIP_LIMIT_MA);
   FastLED.clear(true);
 
   // Non-blocking join, so the manual switch works from the first second.
