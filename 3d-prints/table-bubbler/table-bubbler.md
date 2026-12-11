@@ -224,8 +224,14 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
   how much? When the head comes loose in the shake test, does it drop out the front or
   slide out the back? These decide whether v2 moves the 13.55 step, tightens the 37.6
   lip, or leaves the bore alone and holds the head from behind in the box
-- **Head tilt:** fixed, or a pivot with detents at 0 / 15 / 30 / 45°? Recommended
-  15–20° up (more time in the air, drips still fall forward), unconfirmed
+- **Head tilt:** darknetdoll chose **15° up** (2026-12-11), answering a question asked
+  before v2 was seen. v2 is level (bore axis 120). Proposed: print v2 level first,
+  then a 15° wedge under the box or a tilted v3 bore. Not decided
+- **v2 heart STL, 2 non-manifold edges:** at the hanging drip under the heart's point
+  (x ±2.5, y −70, 0.6–1.0 above the face), where an engraved edge lands exactly on the
+  silhouette edge. In memory the part is watertight; the STL's merged vertices make the
+  two edges 4-face. The slicer may warn and offer a fix; cosmetic. Next export: offset
+  the drip engraving 0.2 off the silhouette
 - **Head holder:** reprint the gun's front housing in its **original** clocking
   (nipple 44° off top — the clocking the kit is known to run in), rather than the
   −90° hand re-clock? Or a new holder with the nipple at 12:00
