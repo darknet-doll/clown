@@ -148,10 +148,19 @@ None yet.
   holding the heart, mouth stitched; 5 layout cutaway. Hole sits 8 below the heart's
   centre so it clears the top cleft. Sculpted drips under the hole could double as
   channels that lead real dribble into the tray. darknetdoll to pick, r1 or r2.
+- **Concept r3: pixel heart** (darknetdoll 2026-12-11, "make it a pixelated heart,
+  what would be the easiest to print well?"; `concepts/pixel_r3.py`). The house 7×6
+  HEART map (hexcode-aesthetic, used exactly) at 20 cells = 140 × 120, an 18 thick
+  facade on the box front; hole centred on row 2 (Z 120 in the render), drips in
+  5 sub-pixels. 1 flat + glow-through translucent drips, 2 pixel-art colour skin +
+  stepped hole (recommended), 3 terraced tiers 5 smaller each; 4 plan view: blower body
+  inside the box, bottle BESIDE it, hose ~72 (kit 50–70). Print advice on the review
+  page: face-down, no supports; 0.4 chamfer on the hole's face edge against
+  elephant's foot. Not settled until darknetdoll picks.
   Review page: claude.ai/artifact/K313oW8ZfdsaFafZaBinXN (source `concepts/review.html`)
 - **Hose run with a head in front (r1 cutaway):** about 130 mm from a cap just behind
   the head to the nipple, against the kit's 50–70. With the heart (r2 cutaway, 72
-  deep): about 100 mm. So the 150 mm hose test (BUILD
+  deep): about 100 mm. Pixel heart facade with the bottle beside the blower (r3): ~72. So the 150 mm hose test (BUILD
   step 7) now decides this layout too. If it fails: the bottle neck rises into the
   hollow back of the head, or the head shrinks
 - **Head height vs hose:** the mouth sits low and close to the bottle so the

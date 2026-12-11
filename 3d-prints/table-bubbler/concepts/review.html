@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inferno doll bubbler concepts</title>
-<meta name="claude:search" content="A review page of concept renders for a tabletop bubble machine in an inferno theme: bubbles blown out of a dripping heart, in four heart styles, with the earlier cracked porcelain creepy doll looks below. Swipeable galleries with notes, side cutaways of the internal layout with the feed-hose length compared, and the open decisions. Dark red and lava-orange styling; a design review or concept board.">
+<meta name="claude:search" content="A review page of concept renders for a tabletop bubble machine in an inferno theme: bubbles blown out of a dripping pixel-art heart in three build styles, with print advice, then earlier round dripping hearts and cracked porcelain creepy doll looks. Swipeable galleries with notes, side cutaways of the internal layout with the feed-hose length compared, and the open decisions. Dark red and lava-orange styling; a design review or concept board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +21,7 @@ h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
 h3{font-size:20px;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch}
 .lede{color:var(--soft);font-size:17px;margin-top:12px}
-.lede b{color:var(--lava)}
+.lede b,.hot{color:var(--lava)}
 header.band{padding-bottom:18px}
 .sec{margin-bottom:6px}
 .gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,100%);overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:6px}
@@ -53,30 +53,50 @@ figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Inferno bubbler: bubbles from a dripping heart</h1>
-<p class="lede">The bubbles now pour out of a hole in a heart, with drips running down from the hole into a tray. The sculpted drips can double as channels for the real solution that dribbles out. A heart is shallower than a doll's head, so <b>the feed hose drops from about 130 mm to about 100 mm</b>. Four hearts first, then the earlier doll looks for comparison.</p>
+<h1>Inferno bubbler: a dripping pixel heart</h1>
+<p class="lede">The bubbles pour out of the house 7×6 pixel heart, with pixel drips running from the hole into a tray. Flat and 18 mm thick, it's the easiest shape here to print well, and it lets the blower sit inside the box with the bottle beside it, <b>so the kit's own hose length can reach again (about 72 mm)</b>. Earlier rounds, the round hearts and the doll, are further down.</p>
 </div></header>
 
-<section class="band" style="padding-top:0" aria-label="Heart concepts"><div class="wrap">
+<section class="band" style="padding-top:0" aria-label="Pixel heart concepts"><div class="wrap">
+<div class="gal" id="gal-pixel" tabindex="0"></div>
+<div class="nav" data-for="pixel"></div>
+<p class="note">Rough blockouts, not CAD. The heart is the house 7×6 map at 20 mm cells (140 × 120 mm); the blower ring and pod are their real sizes; the bottle is a 60 × 130 stand-in.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Easiest to print well: flat, face-down</h2>
+<p>Print the heart lying on its front face. Every pixel edge is a straight vertical wall, so there are no overhangs and no supports, and the face you look at is the one against the build plate, the flattest, cleanest surface a print has.</p>
+<div class="steps">
+<div class="step"><h3>2 · Colour skin, face-down</h3><p><b class="hot">Recommended.</b> Colours only in the first ~0.8 mm, the body in one colour: very little AMS purge. The stepped pixel hole and the highlight pixels come out razor-sharp on the plate.</p></div>
+<div class="step"><h3>1 · Glow-through drips, face-down</h3><p>Same orientation, but the drips run through the full 18 mm in translucent orange, so the LED strip in the box lights them from behind. Changes colour every layer, so more purge and a longer print.</p></div>
+<div class="step"><h3>3 · Terraced, back-down</h3><p>Each tier is 5 mm smaller than the one below, so it also needs no supports, and colour changes by height: works even with a manual pause-and-swap. The front is the top surface, so it wants ironing to look smooth.</p></div>
+</div>
+<p class="note">Either face-down option: put a 0.4 mm chamfer on the hole's front edge, or the first layer's squish (elephant's foot) makes the hole tight right where the blower ring sits. The hanging drips all join the heart, so nothing floats. The heart is now just a front: the box's front wall holds the blower, so a heart can be reprinted or swapped without touching the blower.</p>
+</div></section>
+
+<section class="band" aria-label="Round heart concepts"><div class="wrap">
+<h2 class="sec">Earlier: round dripping hearts</h2>
 <div class="gal" id="gal-heart" tabindex="0"></div>
 <div class="nav" data-for="heart"></div>
-<p class="note">Rough procedural blockouts, not CAD. The blower ring (Ø 37.5), blower body and pod box are their real sizes; the bottle is a 60 × 130 stand-in until it's measured.</p>
 </div></section>
+
+
 
 <section class="band alt"><div class="wrap">
 <h2>The hose still decides the layout</h2>
 <div class="cutgrid">
+<figure><img src="pixel-r3-4-layout.png" alt="Top-down plan, front at the top: the flat pixel heart across the front, the blower body just behind it inside the box, the bottle beside the blower with a short hose to the blower's top, the pod at the back." width="1400" height="1100" loading="lazy"><figcaption>Pixel heart, from above, front at the top: bottle beside the blower.</figcaption></figure>
 <figure><img src="heart-r2-5-layout-cutaway.png" alt="Side cutaway with a see-through heart: blower behind the hole, hose arching from the bottle cap just behind the heart into the top of the blower, pod box at the back, drip tray in front." width="1400" height="1100" loading="lazy"><figcaption>Heart in front, seen from the side, facing left.</figcaption></figure>
-<figure><img src="doll-r1-5-layout-cutaway.png" alt="Side cutaway with a see-through doll head: the deeper head pushes the bottle further back, so the hose arches further to the blower." width="1400" height="1100" loading="lazy"><figcaption>Doll head in front, for comparison.</figcaption></figure>
+<figure><img src="doll-r1-5-layout-cutaway.png" alt="Side cutaway with a see-through doll head: the deeper head pushes the bottle further back, so the hose arches further to the blower." width="1400" height="1100" loading="lazy"><figcaption>Doll head in front.</figcaption></figure>
 </div>
 <div class="bar">Feed hose, bottle cap to blower nipple</div>
 <div id="hose"></div>
-<p style="margin-top:12px">If the 150 mm hose test passes, any of these works. If it fails, the bottle neck rises up into the hollow back of the heart (or head), or the shape gets shallower.</p>
+<p style="margin-top:12px">Only the pixel heart's layout fits the kit hose. The round heart and the doll still need the 150 mm hose test to pass; the pixel heart needs it only if the real bottle turns out bigger than the stand-in.</p>
 </div></section>
 
 <section class="band" aria-label="Doll concepts"><div class="wrap">
 <h2 class="sec">Earlier: the creepy doll</h2>
-<p class="note" style="margin-top:0">Cracked porcelain with lava glow, hollow red eyes, harlequin diamond, blower in an O mouth. Look 4 above combines the two: the doll holds the heart.</p>
+<p class="note" style="margin-top:0">Cracked porcelain with lava glow, hollow red eyes, harlequin diamond, blower in an O mouth. Round heart look 4 combines the two: the doll holds the heart.</p>
 <div class="gal" id="gal-doll" tabindex="0"></div>
 <div class="nav" data-for="doll"></div>
 </div></section>
@@ -84,7 +104,7 @@ figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 <section class="band alt"><div class="wrap">
 <h2>What's needed next</h2>
 <div class="steps">
-<div class="step"><h3>Pick a look</h3><p>One heart, a doll, or a mix: say a heart style with a box style from another look.</p></div>
+<div class="step"><h3>Pick the pixel build</h3><p>1, 2 or 3 above, or go back to a round heart or the doll.</p></div>
 <div class="step"><h3>Measure the bottle</h3><p>Diameter, height with the kit cap on, and where the hose leaves the cap. It sizes the box and the hole height.</p></div>
 <div class="step"><h3>Run the hose test</h3><p>Swap the kit's outside hose for 150 mm of 3 × 5 tube and check it still bubbles at the same rate (build guide, step 7).</p></div>
 </div>
@@ -93,6 +113,14 @@ figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 <script>
 {
 const sets={
+ pixel:[
+  {f:"pixel-r3-2-pixel-art.png",n:"Pixel-art shading, stepped hole",t:"Recommended",a:"Red 7x6 pixel heart with pale highlight pixels on each lobe, darker shade pixels along the lower right, a stepped pixel hole round the blower and orange pixel drips running down and hanging below, on the black box.",
+   p:["Highlight pixels on the lobes, shade pixels down the lower right, like a sprite","The hole is a stepped pixel circle, still clear of the ring's full Ø 45","Colour only in the first 0.8 mm, printed face-down"]},
+  {f:"pixel-r3-1-flat-glow.png",n:"Flat heart, glow-through drips",t:"Glows",a:"Crimson 7x6 pixel heart with a round glowing rim on the hole and orange pixel drips that pass right through the heart and hang below it.",
+   p:["One crimson body with a round hole and a glowing rim","Drips run through the full thickness in translucent orange, lit from inside the box","Hanging drips end in a square bead over the tray"]},
+  {f:"pixel-r3-3-terraced.png",n:"Terraced voxel heart",t:"3D",a:"Pixel heart built from three stacked tiers, each smaller than the one behind it, dark red at the back to bright red at the front, with a round hole and orange drips.",
+   p:["Three tiers, dark red at the back to bright red at the front","Looks most like a 3D voxel; the steps catch the light","Printed back-down; colour changes by height"]}
+ ],
  heart:[
   {f:"heart-r2-1-molten.png",n:"Molten heart",t:"Lava",a:"Glossy black heart with glowing orange cracks radiating from the hole and lava drips running down to beads, in front of the black compact box.",
    p:["Obsidian-black heart, glowing cracks radiating from the hole","Lava drips run from the hole's lower rim and fall off the tip into the tray","On the black compact box: one colour family, the glow does the work"]},
@@ -116,8 +144,9 @@ const sets={
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 for(const [key,looks] of Object.entries(sets)){
+ if(!document.getElementById("gal-"+key))continue;
  const gal=document.getElementById("gal-"+key),nav=document.querySelector(`.nav[data-for="${key}"]`);
- gal.innerHTML=looks.map((l,i)=>`<article class="look"><img src="${esc(l.f)}" alt="${esc(l.a)}" width="1400" height="1100" ${i||key!=="heart"?'loading="lazy"':''}>
+ gal.innerHTML=looks.map((l,i)=>`<article class="look"><img src="${esc(l.f)}" alt="${esc(l.a)}" width="1400" height="1100" ${i||key!=="pixel"?'loading="lazy"':''}>
 <div><span class="tag">${esc(l.t)}</span><h2>${i+1}. ${esc(l.n)}</h2><ul>${l.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("");
  nav.innerHTML=`<button type="button" data-d="-1">Previous</button><div class="dots">${looks.map((l,i)=>`<button type="button" data-i="${i}" aria-label="${esc(l.n)}">${i+1}</button>`).join("")}</div><button type="button" data-d="1">Next</button>`;
  const cards=[...gal.children],dots=[...nav.querySelectorAll("[data-i]")];
@@ -130,7 +159,7 @@ for(const [key,looks] of Object.entries(sets)){
  gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1);}});
  mark();
 }
-const hose=[["Kit hose","50–70 mm",70,"var(--porc)"],["Heart in front","~100 mm",101,"var(--lava)"],["Doll head in front","~130 mm",130,"#ff9b5c"],["Hose test","150 mm",150,"#5a1a12"]];
+const hose=[["Kit hose","50–70 mm",70,"var(--porc)"],["Pixel heart","~72 mm",72,"#ffb38a"],["Round heart","~100 mm",101,"var(--lava)"],["Doll head in front","~130 mm",130,"#ff9b5c"],["Hose test","150 mm",150,"#5a1a12"]];
 document.getElementById("hose").innerHTML=hose.map(([n,v,w,c])=>`<div class="row"><span>${esc(n)}</span><div class="track"><span style="width:${w/150*100}%;background:${c};${c==="#5a1a12"?"color:var(--ink)":""}">${esc(v)}</span></div></div>`).join("");
 }
 </script>
