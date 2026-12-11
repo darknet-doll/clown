@@ -462,6 +462,9 @@ void setup() {
     startNetServices();
   } else {
     WiFi.mode(WIFI_STA);
+    // IPv6 too, so mDNS can answer the AAAA half of a bubbler.local lookup.
+    // Without it a Mac waits ~3-5 s for that answer on every lookup.
+    WiFi.enableIPv6();
     WiFi.setAutoReconnect(true);
     WiFi.begin(WIFI_SSID, WIFI_PASS);
     staStart = millis();

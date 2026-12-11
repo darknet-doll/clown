@@ -80,3 +80,19 @@ urllib.request.urlopen("http://bubbler.local/fire?ms=3000", timeout=2)
 After the first USB flash, `arduino-cli upload` (or the IDE's network port) can
 target `bubbler.local` via ArduinoOTA. Set `OTA_PASS` in `secrets.h` to require a
 password. The blower is forced off during an update.
+
+`arduino-cli upload --protocol network` stops to ask for that password even when
+it's empty, so it fails when nobody can type (scripts, Claude). Push the binary
+with `espota.py` instead:
+
+```sh
+arduino-cli compile -b esp32:esp32:XIAO_ESP32C3 --output-dir build firmware/table_bubbler
+python3 ~/Library/Arduino15/packages/esp32/hardware/esp32/<version>/tools/espota.py \
+  -i bubbler.local -p 3232 -f build/table_bubbler.ino.bin
+```
+
+## IPv6
+
+Enabled on purpose. A Mac looks up `bubbler.local` for both IPv4 and IPv6; with
+IPv4 only, the IPv6 half went unanswered and every lookup stalled 3–5 s. With it
+on, the Mac connects over IPv6 link-local and a request takes ~0.03 s.
