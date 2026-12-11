@@ -327,3 +327,15 @@ Spec and log: [cuff-ruffle/cuff-ruffle.md](cuff-ruffle/cuff-ruffle.md)
 | Version | Date | Status |
 |---|---|---|
 | v0 | 2026-10-08 | Concepts only, nothing printed. r1 = three small tiers; r2 = one big ruffle sleeve, the chosen direction |
+
+---
+
+## Table bubbler
+
+Tabletop bubble machine, inferno theme: blower head at the front, a box behind it
+holding the bottle and the sealed pod. Fired over WiFi.
+Spec and log: [table-bubbler/table-bubbler.md](table-bubbler/table-bubbler.md)
+
+| Version | Date | Status | Files |
+|---|---|---|---|
+| v0 | 2026-12-11 | Part file only: layout, constraints and open questions. Nothing exported | — |
