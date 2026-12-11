@@ -94,6 +94,11 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
   - **2026-12-11: `bubbler.local` lag fixed** — lookups took 2.7–5 s (Mac waits for an
     IPv6 answer the XIAO never gave); by IP it was 0.03 s. Enabled IPv6 in the sketch,
     **reflashed over WiFi** (espota, no USB): `bubbler.local` now ~0.03 s
+  - **2026-12-11: strip** set to 300 px (length unknown) with a 0.8 A cap; whole strip
+    flares on fire. Real pixel count still to count and set
+  - **2026-12-11: fires from the photobooth** — Photobooth `software/booth/bubbler.py`
+    fires 3 s at every shutter. **Mac simulator: 3-photo session = 3 runs, none missed**,
+    cell 3.52 → 3.40 V across them. Not yet run on the Pi (Pi was off the network)
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
