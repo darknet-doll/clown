@@ -91,6 +91,9 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     (the firmware's averaged reading ramps up from 0 for a few seconds after power-up,
     so early reads are low). Blower ran from `bubbler.local`, confirmed by eye. **USB
     unplugged: XIAO stayed up on the cell alone** (no reset, still on WiFi, 3.50 V)
+  - **2026-12-11: `bubbler.local` lag fixed** — lookups took 2.7–5 s (Mac waits for an
+    IPv6 answer the XIAO never gave); by IP it was 0.03 s. Enabled IPv6 in the sketch,
+    **reflashed over WiFi** (espota, no USB): `bubbler.local` now ~0.03 s
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
