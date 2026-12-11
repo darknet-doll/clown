@@ -1,7 +1,7 @@
 # Table Bubbler — v0 (not yet designed)
 
 A tabletop bubble machine, theme **inferno**. The kit's blower head sits at the
-front, pointing forwards; everything else sits in a box behind it. Fired over
+front, pointing forwards; everything else slots into one open box behind it. Fired over
 WiFi by a Pi (first pass: a Mac stands in), with the palm microswitch kept as a
 manual fire button. Firmware: [firmware/table_bubbler/](../../firmware/table_bubbler/).
 
@@ -70,6 +70,17 @@ in bubble-housing) is gitignored: MakerWorld Standard license, no redistribution
 - Blower points **forwards**, box behind it   <- darknetdoll 2026-12-11
 - Pod: pod housing v9 as-is, inside the back of the box   <- reuses a sealed, tested
   layout; the shell is costume, not sealing
+- Box: **one open cavity, no internal dividers**; pod and bottle drop in from the
+  top   <- darknetdoll 2026-12-11: "slot it all in". The pod is already sealed, so
+  a wall between it and the bottle protects nothing
+- Cavity: pod + bottle footprint plus slack all round. Slack: UNKNOWN (proposed 10)
+- Pod held by Velcro through its own two lid strap channels to the floor, not by
+  walls   <- uses what the pod already has
+- Bottle located by a shallow ring on the floor (a cup, not a wall)   <- stops it
+  sliding against the hose; size waits on the bottle
+- Floor drains: a hole at the low point, so a refill spill runs out instead of
+  pooling round the pod
+- Drip tray stays: it's under the head, outside the cavity
 - Everything else: UNKNOWN (see Open)
 
 ## Print Settings
@@ -100,6 +111,8 @@ None yet.
 - **Antenna:** is the XIAO's u.FL antenna fitted? Its size, and is there room for it
   inside the sealed pod (its lead can't leave the pod without a new seal)?
 - **Drip tray:** removable, or a sloped floor draining to one spot?
+- **Cavity slack:** 10 all round proposed, for hands and the leads' slack; confirm
+- **Lid:** lift-off top over the whole cavity, or open-topped behind a taller front?
 - **Manual fire button:** where on the shell, and does the lever microswitch sit
   under a printed button cap?
 - **Footprint limit** on the table: UNKNOWN
