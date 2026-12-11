@@ -13,7 +13,7 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
   `ac:27:6e:7c:d7:2c`. The XIAO is still on `motor_test` until then
 - `clown_arm` unchanged
 
-## Arm 1 — updated 2026-12-10
+## Arm 1 — updated 2026-12-11
 
 ### Done
 
@@ -76,6 +76,11 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
   - **2026-12-10: trigger fires the blower** — 6 clean press/release pairs on
     `motor_test` (0.7–2.0 s holds), no bounce, no resets; confirmed by eye.
     **J3 fault closed.** XIAO is on `motor_test`
+  - **2026-12-11: flashed `firmware/table_bubbler`** (MAC checked, upload verified).
+    No `secrets.h`, so it runs its own WiFi **bubbler-setup** → `http://192.168.4.1/`
+    (Fire 1 s / Fire 3 s / Stop); boot log confirmed the network up. Not yet fired
+    from the page. **XIAO is on `table_bubbler` now** — reflash `motor_test` or
+    `clown_arm` for costume use. First cable tried was charge-only (red LED, no USB device)
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
