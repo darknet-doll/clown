@@ -388,6 +388,11 @@ static void startAp() {
   WiFi.disconnect(true);
   WiFi.mode(WIFI_AP);
   WiFi.softAP(AP_SSID, AP_PASS);
+  // Lower transmit power for our own network: whoever joins it (the Pi) is a
+  // metre away, and it softens the current spikes that could dip a tired cell
+  // during a motor kick. Not used when joining a router: at 8.5 dBm a router
+  // across the room (−70 dBm here) never heard the XIAO and the join timed out.
+  WiFi.setTxPower(WIFI_POWER_8_5dBm);
   apMode = true;
   Serial.printf("[net] own network \"%s\" up, http://%s/\n",
                 AP_SSID, WiFi.softAPIP().toString().c_str());
@@ -461,11 +466,6 @@ void setup() {
     WiFi.begin(WIFI_SSID, WIFI_PASS);
     staStart = millis();
   }
-  // Lower transmit power: the Pi is a metre away, and full power is a known
-  // cause of failed joins on the XIAO ESP32-C3. It also softens the current
-  // spikes that could dip a tired cell during a motor kick.
-  WiFi.setTxPower(WIFI_POWER_8_5dBm);
-
   setupServer();
 }
 
