@@ -30,3 +30,6 @@ __pycache__/
 
 # WiFi credentials for the table bubbler (copy secrets.h.example)
 firmware/table_bubbler/secrets.h
+
+# arduino-cli build output (binaries carry WiFi credentials from secrets.h)
+firmware/*/build/
