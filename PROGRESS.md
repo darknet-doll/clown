@@ -87,7 +87,10 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     full-power join test got an IP. Fix: low power only on the sketch's own network.
     Reflashed: **joined, `http://bubbler.local/` (10.0.0.172) answers from the Mac**.
     Weak signal for its distance, and only 3 networks seen — check the antenna is clicked on.
-    Not yet fired from the page (rocker was off, `cell_present: false`)
+  - **2026-12-11: fires from the page** — rocker on → cell read **3.51 V** settled
+    (the firmware's averaged reading ramps up from 0 for a few seconds after power-up,
+    so early reads are low). Blower ran from `bubbler.local`, confirmed by eye. **USB
+    unplugged: XIAO stayed up on the cell alone** (no reset, still on WiFi, 3.50 V)
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
