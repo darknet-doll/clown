@@ -49,6 +49,31 @@ in bubble-housing) is gitignored: MakerWorld Standard license, no redistribution
 - Inside the bottle: 50 mm to the gravity ball
 - Bottle: 24T or 30T neck, not in the kit, **not chosen or measured**
 
+### Reference designs (MakerWorld pages read 2026-12-11; text and photos only, no files downloaded)
+
+Both are for the same kit (Electric Bubble Maker Kit 01, ZC006) and both carry the
+**MakerWorld Standard Digital File License**: personal use, no redistribution. Any
+downloaded files stay out of git, like the bubble gun's.
+
+- **"Compact Bubble Maker (BambuLab Kit)"**, Stulli, model 1258259, profile 1282091
+  - The same layout as this part: blower head in a round hole in the front face,
+    pointing forwards and level; the body behind it is a wedge-topped box
+  - **Printed tank built into the body**, refilled through a round screw lid on top.
+    The hose goes through a silicone plug in the tank wall and down a channel into it
+  - Kit battery in the space under the tank; slide switch in a holder on top
+  - Lid held by one M3×6 into an M3 heat-set insert at the back; button parts M2×4
+  - Profile: PLA, 0.2 layers, 2 walls, 15% infill, 158 g, 5.8 h, 3 plates
+  - From reviews: threading the hose through the closed channel is the hard step
+    (several cut the channel open); one printed the tank in TPU for AMS and found it
+    watertight; one reports just under 15 min of bubbles per tank
+- **"Unicorn Bubble Maker (ZC006 kit)"**, Modelicious Creations, model 1540324,
+  profile 1625628
+  - Character shell: blower head in the snout, pointing forwards; tank in the body
+  - Designer recommends PETG for the body; TPU gasket, "any gasket with an inner
+    diameter of 23mm" works; parts that need servicing are screwed (BT2×12), only
+    decorative parts are glued
+  - Profiles: no-AMS 8.3 h / 5 plates; AMS 9.7 h / 6 plates
+
 ## Constraints
 
 - **Blower intake stays open:** the head's air slots and anything vented in its
@@ -107,7 +132,16 @@ None yet.
   −90° hand re-clock? Or a new holder with the nipple at 12:00
 - **Power:** keep the cell in the pod (charging = open the pod), or mains? Mains
   changes the board, not just the box. Never feed the motor from the Pi's 5V pin
-- **Bottle:** which bottle, and its Ø, height and cap height — sets the bottle bay
+- **Bottle or printed tank?** The compact reference builds the tank into the body
+  with a screw lid on top. That drops the bottle question, but the tank must hold
+  water (TPU or PETG, thick walls) and sits next to the pod. Bottle: which one, and
+  its Ø, height and cap height
+- **Remix or own model?** Remixing the compact is fastest, but the pod v9
+  (82.8 × 57.6 × 42.2) is far bigger than the kit battery it was drawn round, and the
+  files can't go in this public repo. Own model in Fusion, borrowing its layout,
+  keeps everything committable
+- **Hose route:** open-topped channel, not a closed tunnel   <- proposed, from the
+  compact's reviews; confirm
 - **Antenna:** is the XIAO's u.FL antenna fitted? Its size, and is there room for it
   inside the sealed pod (its lead can't leave the pod without a new seal)?
 - **Drip tray:** removable, or a sloped floor draining to one spot?
