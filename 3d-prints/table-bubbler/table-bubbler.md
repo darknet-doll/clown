@@ -1,7 +1,7 @@
 # Table Bubbler — v0 (not yet designed)
 
-A tabletop bubble machine, theme **inferno**, shaped as an inferno unicorn. The
-kit's blower head sits in the unicorn's mouth, pointing forwards; everything else
+A tabletop bubble machine, theme **inferno**, shaped as an inferno creepy doll. The
+kit's blower head sits in the doll's mouth, pointing forwards; everything else
 slots into one open box behind it. Fired over WiFi by a Pi (first pass: a Mac stands
 in), with the palm microswitch kept as a manual fire button. Firmware: [firmware/table_bubbler/](../../firmware/table_bubbler/).
 
@@ -106,9 +106,10 @@ downloaded files stay out of git, like the bubble gun's.
 - Floor drains: a hole at the low point, so a refill spill runs out instead of
   pooling round the pod
 - Drip tray stays: it's under the head, outside the cavity
-- **Look: an inferno unicorn.** A unicorn head at the front, blower in its mouth;
-  a compact-style box behind it is the body   <- darknetdoll 2026-12-11, after the
-  "Unicorn Bubble Maker" and "Compact Bubble Maker" references
+- **Look: an inferno creepy doll.** A cracked porcelain doll's head at the front,
+  blower in its gaping mouth; a compact-style box behind it   <- darknetdoll
+  2026-12-11, replacing the inferno unicorn (same layout, from the "Unicorn Bubble
+  Maker" and "Compact Bubble Maker" references)
 - **Print-easy geometry over sculpting:** square-ish mouth opening, lava cracks and
   openings as flat cuts, flat faces where a sculpt would curve   <- darknetdoll
   2026-12-11
@@ -139,8 +140,14 @@ None yet.
   where the hose leaves the cap
 - **Head height vs hose:** the mouth sits low and close to the bottle so the
   cap-to-nipple run stays within the kit's 50–70 mm, unless the hose test proves 150
-- **Unicorn style:** faceted low-poly (flat faces, prints clean) or smooth; flame mane
-  as flat fins that slot in; horn as a separate upright print
+- **Doll details:** round O mouth (fits the round ring, simpler than square) or
+  square-ish; cracks through the porcelain backed by lit translucent orange; hollow
+  glowing eye sockets; harlequin diamond over one eye and a black bow, from the
+  costume (DESIGN.md); hair as a bob shell or a bonnet
+- **Head split:** face shell and back shell, each a dome printed dome-up without
+  supports? Head size waits on the mouth: the ring is Ø 37.5, so a doll-proportioned
+  mouth makes a big head; an exaggerated gape keeps it smaller
+- **What the box is:** plain body, the doll's dress, or a toy chest / music box
 - **Hose route:** open-topped channel, not a closed tunnel   <- proposed, from the
   compact's reviews; confirm
 - **Antenna:** is the XIAO's u.FL antenna fitted? Its size, and is there room for it
