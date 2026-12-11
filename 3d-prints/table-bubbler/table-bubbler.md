@@ -140,10 +140,18 @@ None yet.
   where the hose leaves the cap
 - **Concept r1 renders** (`concepts/doll_r1.py`, blockouts, not CAD): 1 bob + compact
   box, 2 bob + toy chest, 3 bonnet + toy chest, 4 bonnet + dress, 5 layout cutaway;
-  `concepts/doll-r1-sheet.png` shows 1–4. darknetdoll to pick. Review page:
-  claude.ai/artifact/K313oW8ZfdsaFafZaBinXN (source `concepts/doll-r1-review.html`)
+  `concepts/doll-r1-sheet.png` shows 1–4
+- **Concept r2: bubbles from a dripping heart** (darknetdoll 2026-12-11, "a heart that
+  is dripping where the hole is instead"; `concepts/heart_r2.py`): 1 molten obsidian
+  heart + compact box, 2 sacred heart with flames and thorns + toy chest, 3 anatomical
+  heart with vessels (hose can enter through the aorta) + compact box, 4 the r1 doll
+  holding the heart, mouth stitched; 5 layout cutaway. Hole sits 8 below the heart's
+  centre so it clears the top cleft. Sculpted drips under the hole could double as
+  channels that lead real dribble into the tray. darknetdoll to pick, r1 or r2.
+  Review page: claude.ai/artifact/K313oW8ZfdsaFafZaBinXN (source `concepts/review.html`)
 - **Hose run with a head in front (r1 cutaway):** about 130 mm from a cap just behind
-  the head to the nipple, against the kit's 50–70. So the 150 mm hose test (BUILD
+  the head to the nipple, against the kit's 50–70. With the heart (r2 cutaway, 72
+  deep): about 100 mm. So the 150 mm hose test (BUILD
   step 7) now decides this layout too. If it fails: the bottle neck rises into the
   hollow back of the head, or the head shrinks
 - **Head height vs hose:** the mouth sits low and close to the bottle so the
