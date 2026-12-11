@@ -140,7 +140,8 @@ None yet.
   where the hose leaves the cap
 - **Concept r1 renders** (`concepts/doll_r1.py`, blockouts, not CAD): 1 bob + compact
   box, 2 bob + toy chest, 3 bonnet + toy chest, 4 bonnet + dress, 5 layout cutaway;
-  `concepts/doll-r1-sheet.png` shows 1–4. darknetdoll to pick
+  `concepts/doll-r1-sheet.png` shows 1–4. darknetdoll to pick. Review page:
+  claude.ai/artifact/K313oW8ZfdsaFafZaBinXN (source `concepts/doll-r1-review.html`)
 - **Hose run with a head in front (r1 cutaway):** about 130 mm from a cap just behind
   the head to the nipple, against the kit's 50–70. So the 150 mm hose test (BUILD
   step 7) now decides this layout too. If it fails: the bottle neck rises into the
