@@ -299,6 +299,12 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 - **Bottle height vs the head (v2):** the cap must sit at or below the blower head;
   v2 puts the axis 120 above the table. A taller bottle means a taller box (raise `H`
   in `export_v2.py`) or the bottle on a lower surface
+- **Heart slab thinner than 18?** (darknetdoll 2026-12-11: "any reason we can't reduce the
+  depth of the heart"). 18 was set in r3, when the heart was a facade on the box front; in v2
+  the cradle behind it holds the head, so the slab only carries the face and its 1.0
+  engraving. Proposed T 8 (the box follows: its front is at `Y0 = T`, and the ribs at 24–30
+  behind the face stay inside the box). The cradle's 51.6 stays: the gun's pocket depth,
+  and v1's 26 only held the head "mostly". Not decided
 - **Head backing out of the cradle:** nothing stops it but friction (the lip stops it
   going forward). If it creeps back when running, add a screwed back stop
 - **Intake under the cradle:** the open top sector follows the gun's air slots, but the
