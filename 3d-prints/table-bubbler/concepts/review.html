@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inferno doll bubbler concepts</title>
-<meta name="claude:search" content="A review page of concept renders for a tabletop bubble machine in an inferno theme: bubbles blown out of a dripping pixel-art heart in three build styles, with print advice, then earlier round dripping hearts and cracked porcelain creepy doll looks. Swipeable galleries with notes, side cutaways of the internal layout with the feed-hose length compared, and the open decisions. Dark red and lava-orange styling; a design review or concept board.">
+<meta name="claude:search" content="A review page for a tabletop bubble machine in an inferno theme: the chosen dripping pixel-art heart shown firing, front-on with sizes, exploded and on the print plate, then the three pixel build styles with print advice, then earlier round dripping hearts and cracked porcelain creepy doll looks. Swipeable galleries with notes, side cutaways of the internal layout with the feed-hose length compared, and the open decisions. Dark red and lava-orange styling; a design review or concept board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +37,9 @@ header.band{padding-bottom:18px}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 button:focus-visible,.gal:focus-visible{outline:3px solid var(--lava);outline-offset:2px}
 .alt{background:var(--band)}
+.hero{margin:0}.hero img,.trio img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.trio figure{margin:0}
 .cutgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,32px);margin-top:8px}
 .cutgrid figure{margin:0}
 figcaption{font-size:15px;color:var(--soft);margin-top:8px}
@@ -53,11 +56,25 @@ figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Inferno bubbler: a dripping pixel heart</h1>
-<p class="lede">The bubbles pour out of the house 7×6 pixel heart, with pixel drips running from the hole into a tray. Flat and 18 mm thick, it's the easiest shape here to print well, and it lets the blower sit inside the box with the bottle beside it, <b>so the kit's own hose length can reach again (about 72 mm)</b>. Earlier rounds, the round hearts and the doll, are further down.</p>
+<h1>Inferno bubbler: the pixel-art heart</h1>
+<p class="lede">Chosen: the house 7×6 pixel heart with sprite-style shading, a stepped pixel hole round the blower, and lava drips running into a tray. It prints face-down with colour only in the first 0.8 mm, and the bottle stands beside the blower so <b>the kit's own hose reaches (about 72 mm)</b>.</p>
 </div></header>
 
-<section class="band" style="padding-top:0" aria-label="Pixel heart concepts"><div class="wrap">
+<section class="band" style="padding-top:0" aria-label="Chosen design"><div class="wrap">
+<figure class="hero"><img src="show-r4-1-firing.png" alt="The pixel heart on the front of the black box, firing: bubbles stream out of the hole toward the viewer, the stepped hole frames the blower's white wand wheel, orange pixel drips run down into the tray." width="1400" height="1100"><figcaption>Firing.</figcaption></figure>
+<div class="trio">
+<figure><img src="show-r4-2-front.png" alt="Straight-on front view of the pixel heart on the box, labelled: heart 140 wide by 120 tall and 18 thick; hole stepped in pixels, clearing the ring's full 45 mm; drips hang about 30 mm into the tray; box about 185 wide." width="1400" height="1100" loading="lazy"><figcaption>Front, straight on, with sizes.</figcaption></figure>
+<figure><img src="show-r4-3-exploded.png" alt="Exploded view: the heart pulled forward, the kit blower behind it, the see-through box behind that, with the bottle and the pod lifted above the box, and the drip tray in front." width="1400" height="1100" loading="lazy"><figcaption>What goes where: heart, blower, bottle, pod, box, tray.</figcaption></figure>
+<figure><img src="show-r4-4-plate.png" alt="The heart lying face-down on the printer's build plate, its body shown see-through so the coloured first layers on the plate are visible: crimson, darker shade pixels, pale highlights and orange drips, mirrored." width="1400" height="1100" loading="lazy"><figcaption>How it prints: face-down, colour only in the first layers.</figcaption></figure>
+</div>
+<p class="note">Rough blockouts, not CAD. The box is sized round a 60 × 130 bottle stand-in; it changes once the real bottle is measured. The heart, blower ring and pod are their real sizes.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>The other pixel builds</h2>
+<p class="note" style="margin-top:0">For reference: the three pixel options this was picked from.</p>
+</div></section>
+<section class="band alt" style="padding-top:0" aria-label="Pixel heart concepts"><div class="wrap">
 <div class="gal" id="gal-pixel" tabindex="0"></div>
 <div class="nav" data-for="pixel"></div>
 <p class="note">Rough blockouts, not CAD. The heart is the house 7×6 map at 20 mm cells (140 × 120 mm); the blower ring and pod are their real sizes; the bottle is a 60 × 130 stand-in.</p>
@@ -104,7 +121,7 @@ figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 <section class="band alt"><div class="wrap">
 <h2>What's needed next</h2>
 <div class="steps">
-<div class="step"><h3>Pick the pixel build</h3><p>1, 2 or 3 above, or go back to a round heart or the doll.</p></div>
+<div class="step"><h3>Picked: pixel-art heart</h3><p>Option 2, face-down with a colour skin. Next comes the real model, sized to the bottle.</p></div>
 <div class="step"><h3>Measure the bottle</h3><p>Diameter, height with the kit cap on, and where the hose leaves the cap. It sizes the box and the hole height.</p></div>
 <div class="step"><h3>Run the hose test</h3><p>Swap the kit's outside hose for 150 mm of 3 × 5 tube and check it still bubbles at the same rate (build guide, step 7).</p></div>
 </div>

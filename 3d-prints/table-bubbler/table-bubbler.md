@@ -1,7 +1,7 @@
 # Table Bubbler — v0 (not yet designed)
 
-A tabletop bubble machine, theme **inferno**, shaped as an inferno creepy doll. The
-kit's blower head sits in the doll's mouth, pointing forwards; everything else
+A tabletop bubble machine, theme **inferno**, shaped as a dripping pixel heart. The
+kit's blower head fires through the hole in the heart, pointing forwards; everything else
 slots into one open box behind it. Fired over WiFi by a Pi (first pass: a Mac stands
 in), with the palm microswitch kept as a manual fire button. Firmware: [firmware/table_bubbler/](../../firmware/table_bubbler/).
 
@@ -106,10 +106,22 @@ downloaded files stay out of git, like the bubble gun's.
 - Floor drains: a hole at the low point, so a refill spill runs out instead of
   pooling round the pod
 - Drip tray stays: it's under the head, outside the cavity
-- **Look: an inferno creepy doll.** A cracked porcelain doll's head at the front,
-  blower in its gaping mouth; a compact-style box behind it   <- darknetdoll
-  2026-12-11, replacing the inferno unicorn (same layout, from the "Unicorn Bubble
-  Maker" and "Compact Bubble Maker" references)
+- **Look: a dripping pixel heart, pixel-art shading.** r3 option 2   <- darknetdoll
+  2026-12-11 ("let's go with recommended"), after the creepy doll (r1) and round
+  hearts (r2). Renders: `concepts/show_r4.py`
+- Heart: the house 7×6 HEART map, used exactly (hexcode-aesthetic), 20 cells =
+  140 × 120, 18 thick   <- 20 is the smallest cell that fits the Ø 45 hole inside the
+  heart with material above and below it
+- Heart is a cosmetic facade on the box front; the **box front wall holds the
+  blower**   <- keeps the heart thin (short hose) and swappable without touching the blower
+- Hole: stepped 5 sub-pixels that together contain the full Ø 45 clearance, centred
+  on row 2   <- a pixel circle, still clear of the ring's sweep
+- Drips: 5 wide pixel columns with a 10 bead; on the face from the hole's lower rim,
+  and hanging below the silhouette joined to it   <- nothing floats
+- Print face-down, no supports; colour skin in the first 0.8 only (crimson, shade,
+  highlight, lava drips), body one colour   <- least AMS purge; face is the plate side
+- 0.4 chamfer on the hole's face edge   <- elephant's foot would tighten the hole at the face
+- Bottle stands **beside** the blower, not behind it   <- r3 plan: hose ~72, the kit's own length
 - **Print-easy geometry over sculpting:** square-ish mouth opening, lava cracks and
   openings as flat cuts, flat faces where a sculpt would curve   <- darknetdoll
   2026-12-11
