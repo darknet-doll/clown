@@ -1,0 +1,82 @@
+# table_bubbler
+
+The pod board as a tabletop bubble machine, fired over WiFi. Same pins and blower
+drive as `clown_arm` (pulsed 5 Hz, kickstarted, same battery cutoff). The costume
+firmware is untouched.
+
+- Something on the network asks for a run → the blower runs that long, then stops
+  by itself
+- The palm microswitch still works as a manual fire button
+- Every run is capped at **10 s** (`MAX_RUN_MS`), however it started
+- Optional strip on J2: ember glow at idle, white-hot comet cooling to red on fire.
+  Battery status shows **blue** on pixel 0 (red would vanish into the theme)
+
+## Before flashing
+
+- **Antenna fitted.** The XIAO ESP32-C3 has no antenna on the board — the small
+  stick-on antenna clicks onto its U.FL socket. Without it, range is a few cm
+- **Right board on the cable.** Check the MAC first:
+  `esptool.py --port <port> read_mac` → expect `ac:27:6e:7c:d7:2c`
+- **WiFi credentials:** `cp secrets.h.example secrets.h` and fill in the network.
+  `secrets.h` is gitignored. Skip it and the board runs its own network instead
+
+## Flash (USB, first time)
+
+```sh
+arduino-cli compile -b esp32:esp32:XIAO_ESP32C3 firmware/table_bubbler
+arduino-cli upload  -b esp32:esp32:XIAO_ESP32C3 -p <port> firmware/table_bubbler
+```
+
+Or the Arduino IDE: board **XIAO_ESP32C3**, USB CDC On Boot **Enabled**. Serial
+Monitor at 115200 prints the address it ends up on.
+
+The build uses ~93% of the default app partition. If a later change won't fit,
+switch the partition scheme to **Minimal SPIFFS (1.9MB APP with OTA)**.
+
+## Where to find it
+
+| Case | Address |
+|---|---|
+| Joined your WiFi | `http://bubbler.local/` |
+| Couldn't join in 15 s, or no `secrets.h` | join WiFi **bubbler-setup** (password in `secrets.h`, default `bubblesbubbles`), then `http://192.168.4.1/` |
+
+## Test it
+
+- **Phone:** open the address above — Fire 1 s / Fire 3 s / Stop buttons, live status
+- **This Mac** (stand-in for the Pi):
+  ```sh
+  firmware/table_bubbler/fire.py            # 3 s
+  firmware/table_bubbler/fire.py 1.5
+  firmware/table_bubbler/fire.py --status
+  firmware/table_bubbler/fire.py --stop
+  firmware/table_bubbler/fire.py --host 192.168.4.1 --status
+  ```
+- **Raw:** `curl 'http://bubbler.local/fire?ms=3000'`
+
+## HTTP
+
+| Request | Does | Reply |
+|---|---|---|
+| `GET /fire?ms=N` | Run N ms (default 3000, capped 10000) | `{"ok":true,"ms":3000}` · 409 when the battery cutoff has latched |
+| `GET /stop` | Blower off now | `{"ok":true}` |
+| `GET /status` | — | `vbat_mv`, `cell_present`, `firing`, `remote_ms_left`, `low`, `dead`, `mode`, `ip`, `rssi`, `uptime_s`, `max_run_ms` |
+
+## The Pi, later
+
+Same call, same file: copy `fire.py` across (stdlib only) and run it from the photo
+hook, or one line of Python:
+
+```python
+urllib.request.urlopen("http://bubbler.local/fire?ms=3000", timeout=2)
+```
+
+- Ask for a duration, never "on" then "off" — if the network drops mid-run, the
+  bubbler still stops on time
+- If the Pi hosts its own hotspot for the bubbler, put that network's name and
+  password in `secrets.h`
+
+## Reflash over WiFi
+
+After the first USB flash, `arduino-cli upload` (or the IDE's network port) can
+target `bubbler.local` via ArduinoOTA. Set `OTA_PASS` in `secrets.h` to require a
+password. The blower is forced off during an update.

@@ -27,3 +27,6 @@ docs/pcb/fp-info-cache
 
 # Python bytecode from running the export scripts
 __pycache__/
+
+# WiFi credentials for the table bubbler (copy secrets.h.example)
+firmware/table_bubbler/secrets.h
