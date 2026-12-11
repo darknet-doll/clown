@@ -51,6 +51,10 @@ figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 .step{border-top:3px solid var(--lava);padding-top:12px}
 .step p{color:var(--soft)}
 .note{font-size:14px;color:var(--soft);margin-top:16px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 14px;font-size:15px;color:var(--soft);padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
+.check{margin:8px 0 0;padding-left:1.1em;color:var(--soft)}.check li{margin-bottom:6px}.check b{color:var(--ink)}
 @media(max-width:760px){.look{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -59,6 +63,32 @@ figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 <h1>Inferno bubbler: the pixel-art heart</h1>
 <p class="lede">Chosen: the house 7×6 pixel heart with sprite-style shading, a stepped pixel hole round the blower, and lava drips running into a tray. It prints face-down with colour only in the first 0.8 mm, and the bottle stands beside the blower so <b>the kit's own hose reaches (about 72 mm)</b>.</p>
 </div></header>
+
+<section class="band" style="padding-top:0" aria-labelledby="t-test"><div class="wrap">
+<h2 id="t-test">First print: what the two test pieces check</h2>
+<p>Before printing the whole box, two small pieces in red test only the parts most likely to go wrong: whether the blower fits its hole, and whether the heart's detail shows up when it's all one colour. Each label says where that size came from.</p>
+<ul class="key" aria-label="Where each size came from">
+<li><span class="sw" style="background:#1d6b43"></span>Measured by us</li>
+<li><span class="sw" style="background:#8a5a00"></span>Copied from the gun model's file</li>
+<li><span class="sw" style="background:#7a1f5c"></span>Our own margin or guess</li>
+</ul>
+<div class="cutgrid">
+<figure><img src="table-bubbler-v1-tests-bore.png" alt="The bore test piece cut in half with the blower head shown see-through inside it. Labels: front lip 37.6 measured from the test clip; ring 37.5 measured; main hole 39.4 with its step 13.55 back, copied from the gun; feed-inlet notch and side slot, copied; 0.4 chamfer at the face, our margin; blower body behind the ring, unmeasured, must be under 39.4." width="1400" height="1000" loading="lazy"><figcaption>Bore piece (64 × 64 × 26), cut in half. Face on the left, blower goes in from the right.</figcaption>
+<ul class="check">
+<li><b>Ring seats in the lip</b> and holds with no tool.</li>
+<li><b>Body slides in</b> behind the ring: this is the one size nobody has measured.</li>
+<li><b>Feed inlet sits in its notch</b> with the arrow up, and the hose still pushes on.</li>
+<li><b>Nothing binds</b> at the side slots.</li>
+</ul></figure>
+<figure><img src="table-bubbler-v1-tests-heart.png" alt="The heart test piece, a corner of the pixel heart round the hole, seen from the front. Circles show the 37.5 ring, measured, and the 45 clearance, our margin, both clear of the stepped hole. Labels point at the 1.2 by 0.6 pixel grooves and the 1.0 drip, our guesses." width="1400" height="1000" loading="lazy"><figcaption>Heart piece (50 × 50 × 4), a corner of the heart round the hole, seen from the front.</figcaption>
+<ul class="check">
+<li><b>Stepped hole edge is crisp</b> and the face is flat (no squish at the hole).</li>
+<li><b>Grooves and drip read in red</b> from a metre away: depths 0.6 and 1.0 are guesses.</li>
+<li>Not tested here: the full hole (45 clearance) and the colours. Everything prints red now.</li>
+</ul></figure>
+</div>
+<p class="note">Print both face-down, no supports: red, 0.2 layers, 3 walls, 15% infill. If the bore fits, the same numbers go straight into the box front.</p>
+</div></section>
 
 <section class="band" style="padding-top:0" aria-label="Chosen design"><div class="wrap">
 <figure class="hero"><img src="show-r4-1-firing.png" alt="The pixel heart on the front of the black box, firing: bubbles stream out of the hole toward the viewer, the stepped hole frames the blower's white wand wheel, orange pixel drips run down into the tray." width="1400" height="1100"><figcaption>Firing.</figcaption></figure>
