@@ -1,9 +1,9 @@
 # Table Bubbler — v0 (not yet designed)
 
-A tabletop bubble machine, theme **inferno**. The kit's blower head sits at the
-front, pointing forwards; everything else slots into one open box behind it. Fired over
-WiFi by a Pi (first pass: a Mac stands in), with the palm microswitch kept as a
-manual fire button. Firmware: [firmware/table_bubbler/](../../firmware/table_bubbler/).
+A tabletop bubble machine, theme **inferno**, shaped as an inferno unicorn. The
+kit's blower head sits in the unicorn's mouth, pointing forwards; everything else
+slots into one open box behind it. Fired over WiFi by a Pi (first pass: a Mac stands
+in), with the palm microswitch kept as a manual fire button. Firmware: [firmware/table_bubbler/](../../firmware/table_bubbler/).
 
 Reuses Arm 1's electronics as they are: the pod board in its sealed
 [pod housing v9](../pod-housing/pod-housing.md) drops into the back of the box. The
@@ -106,6 +106,16 @@ downloaded files stay out of git, like the bubble gun's.
 - Floor drains: a hole at the low point, so a refill spill runs out instead of
   pooling round the pod
 - Drip tray stays: it's under the head, outside the cavity
+- **Look: an inferno unicorn.** A unicorn head at the front, blower in its mouth;
+  a compact-style box behind it is the body   <- darknetdoll 2026-12-11, after the
+  "Unicorn Bubble Maker" and "Compact Bubble Maker" references
+- **Print-easy geometry over sculpting:** square-ish mouth opening, lava cracks and
+  openings as flat cuts, flat faces where a sculpt would curve   <- darknetdoll
+  2026-12-11
+- **Solution: the bottle darknetdoll already has**, not a printed tank   <- darknetdoll
+  2026-12-11
+- Own model, not a remix of either reference   <- both references are no-redistribution;
+  own geometry can live in this repo
 - Everything else: UNKNOWN (see Open)
 
 ## Print Settings
@@ -118,13 +128,6 @@ None yet.
 
 ## Open
 
-- **Theme direction** (darknetdoll to pick, or mix):
-  1. **Hellmouth:** the front is a demon face, the bubble ring in its throat. Most
-     character; the sculpt is organic, so a mesh tool rather than Fusion
-  2. **Nine circles:** stepped concentric terraces funnel in to the nozzle, Dante's
-     pit seen from above. Geometric, Fusion-friendly, prints face-down without supports
-  3. **Flame box:** the box walls rise into flame cut-outs in translucent PETG, lit
-     from inside by the WS2812 strip; the comet runs up the flames as the bubbles fire
 - **Head tilt:** fixed, or a pivot with detents at 0 / 15 / 30 / 45°? Recommended
   15–20° up (more time in the air, drips still fall forward), unconfirmed
 - **Head holder:** reprint the gun's front housing in its **original** clocking
@@ -132,14 +135,12 @@ None yet.
   −90° hand re-clock? Or a new holder with the nipple at 12:00
 - **Power:** keep the cell in the pod (charging = open the pod), or mains? Mains
   changes the board, not just the box. Never feed the motor from the Pi's 5V pin
-- **Bottle or printed tank?** The compact reference builds the tank into the body
-  with a screw lid on top. That drops the bottle question, but the tank must hold
-  water (TPU or PETG, thick walls) and sits next to the pod. Bottle: which one, and
-  its Ø, height and cap height
-- **Remix or own model?** Remixing the compact is fastest, but the pod v9
-  (82.8 × 57.6 × 42.2) is far bigger than the kit battery it was drawn round, and the
-  files can't go in this public repo. Own model in Fusion, borrowing its layout,
-  keeps everything committable
+- **Bottle (needed before any CAD):** Ø or W × D, height with the kit cap on, and
+  where the hose leaves the cap
+- **Head height vs hose:** the mouth sits low and close to the bottle so the
+  cap-to-nipple run stays within the kit's 50–70 mm, unless the hose test proves 150
+- **Unicorn style:** faceted low-poly (flat faces, prints clean) or smooth; flame mane
+  as flat fins that slot in; horn as a separate upright print
 - **Hose route:** open-topped channel, not a closed tunnel   <- proposed, from the
   compact's reviews; confirm
 - **Antenna:** is the XIAO's u.FL antenna fitted? Its size, and is there room for it
