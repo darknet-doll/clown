@@ -1,4 +1,4 @@
-# Table Bubbler — v2 (full build, not yet printed)
+# Table Bubbler — v3 (full build, thin heart, not yet printed)
 
 A tabletop bubble machine, theme **inferno**, shaped as a dripping pixel heart. The
 kit's blower head fires through the hole in the heart, pointing forwards; everything else
@@ -116,8 +116,14 @@ downloaded files stay out of git, like the bubble gun's.
   2026-12-11 ("let's go with recommended"), after the creepy doll (r1) and round
   hearts (r2). Renders: `concepts/show_r4.py`
 - Heart: the house 7×6 HEART map, used exactly (hexcode-aesthetic), 20 cells =
-  140 × 120, 18 thick   <- 20 is the smallest cell that fits the Ø 45 hole inside the
+  140 × 120   <- 20 is the smallest cell that fits the Ø 45 hole inside the
   heart with material above and below it
+- Heart slab: **6 thick** (v3)   <- darknetdoll 2026-12-11 asked why 18; no reason left.
+  18 was the r3 facade depth, when the ring sat 18 back inside it. Since v2 the cradle
+  (64 × 60, to 51.6) holds the head, so only it needs depth. 6 carries the 1.0 drip
+  engraving and stays stiff at 140 wide. Heart 239 → 151 cm³
+- Cradle open on top from **18** behind the face (fixed, not the slab thickness)   <- v2's
+  value; opening it from 6 would cut the 13.55 lip over its top third
 - **The heart holds the blower** (v2): the v1 bore runs through the heart, and a
   cradle block behind it (64 × 60, rows 1–3, to 51.6 behind the face) holds the whole
   head. One print, face-down   <- v2 2026-12-11. Was: heart as a facade on a separate
@@ -173,7 +179,22 @@ downloaded files stay out of git, like the bubble gun's.
 
 ## Print Settings
 
-v2 (suggested, not yet printed): all one red, same material choice as below (PETG
+v3 (suggested, not yet printed): as v2. Only the heart changed (slab 6, drips stop 1
+above the point so the STL has no four-face edges; checked by reloading the STL). Box
+and tray are v2's, re-exported with the box sitting 12 further forward against the
+thinner heart. Files from `export_v3.py`; renders from `render_v3.py`:
+`versions/table-bubbler-v3-{assembled,exploded,plates}.png`.
+
+| File | Orientation | Supports | Size |
+|---|---|---|---|
+| `versions/table-bubbler-v3-heart.stl` | As exported: face on the bed, cradle up | None | 140 × 151 × 51.6 |
+| `versions/table-bubbler-v3-box.stl` | As exported: upright, open top up | None (rocker window top bridges 44) | 74.4 × 105.8 × 150 |
+| `versions/table-bubbler-v3-tray.stl` | As exported | None | 150 × 60 × 12 |
+
+What to check: as v2 below, plus: the heart's lobes don't flex or warp at 6; the
+hanging drips (5 × 6 section) survive handling.
+
+v2 (superseded by v3, never printed): all one red, same material choice as below (PETG
 suggested), 0.4 nozzle, 0.2 layers, 3 walls, 15% infill. Files from `export_v2.py`;
 renders from `render_v2.py`: `versions/table-bubbler-v2-{assembled,exploded,plates}.png`.
 
@@ -227,11 +248,8 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 - **Head tilt:** darknetdoll chose **15° up** (2026-12-11), answering a question asked
   before v2 was seen. v2 is level (bore axis 120). Proposed: print v2 level first,
   then a 15° wedge under the box or a tilted v3 bore. Not decided
-- **v2 heart STL, 2 non-manifold edges:** at the hanging drip under the heart's point
-  (x ±2.5, y −70, 0.6–1.0 above the face), where an engraved edge lands exactly on the
-  silhouette edge. In memory the part is watertight; the STL's merged vertices make the
-  two edges 4-face. The slicer may warn and offer a fix; cosmetic. Next export: offset
-  the drip engraving 0.2 off the silhouette
+- **v2 heart STL, 2 non-manifold edges:** fixed in v3 (face drips stop 1 above the
+  heart's point; the export now reloads each STL and asserts it is manifold)
 - **Head holder:** reprint the gun's front housing in its **original** clocking
   (nipple 44° off top — the clocking the kit is known to run in), rather than the
   −90° hand re-clock? Or a new holder with the nipple at 12:00
