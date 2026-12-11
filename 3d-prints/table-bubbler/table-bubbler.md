@@ -138,6 +138,13 @@ None yet.
   changes the board, not just the box. Never feed the motor from the Pi's 5V pin
 - **Bottle (needed before any CAD):** Ø or W × D, height with the kit cap on, and
   where the hose leaves the cap
+- **Concept r1 renders** (`concepts/doll_r1.py`, blockouts, not CAD): 1 bob + compact
+  box, 2 bob + toy chest, 3 bonnet + toy chest, 4 bonnet + dress, 5 layout cutaway;
+  `concepts/doll-r1-sheet.png` shows 1–4. darknetdoll to pick
+- **Hose run with a head in front (r1 cutaway):** about 130 mm from a cap just behind
+  the head to the nipple, against the kit's 50–70. So the 150 mm hose test (BUILD
+  step 7) now decides this layout too. If it fails: the bottle neck rises into the
+  hollow back of the head, or the head shrinks
 - **Head height vs hose:** the mouth sits low and close to the bottle so the
   cap-to-nipple run stays within the kit's 50–70 mm, unless the hose test proves 150
 - **Doll details:** round O mouth (fits the round ring, simpler than square) or
