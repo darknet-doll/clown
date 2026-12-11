@@ -3,7 +3,7 @@
 Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
 [Pod PCB Build](https://claude.ai/artifact/EFubpZgKECGwYLr3vCSfxH) walkthrough.
 
-## Arm 1 — updated 2026-10-18
+## Arm 1 — updated 2026-12-10
 
 ### Done
 
@@ -56,6 +56,10 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     (expect VBATT sag), reflash `motor_test` for the trigger
   - **2026-12-09:** red (J3-2) has now come off too — blue, red and black all off the
     board, green still on. Resoldering all three per walkthrough steps 37–38, with strain relief
+  - **2026-12-10: trigger works again** — USB only (no cell, SW1 out), still on
+    `motor_poke`: presses and releases both register, so J3 green and black are good.
+    `motor_poke` only samples once a second, so contact bounce / flicker isn't ruled out.
+    Blower still to test: needs blue + red on J3, SW1 back in line and a charged cell
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
