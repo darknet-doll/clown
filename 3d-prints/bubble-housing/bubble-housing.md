@@ -226,6 +226,13 @@ outputs `front-housing/front-housing-velcro-{bottom-01,top-02}.stl` and the prev
 
 ## Log
 
+### 2026-12-11 — the v3 bore fault, answered elsewhere
+
+- [table-bubbler](../table-bubbler/table-bubbler.md) v1 bore coupon (lip Ø 37.6 × 13.55,
+  main Ø 39.4 behind, nipple groove open to the back) **takes the kit head from the
+  back by hand**. So the two-step bore from the gun's pocket is the fix for the v3 fail
+  below; v4 can use the same numbers
+
 ### 2026-10-12 — v3 base + shroud printed (fail)
 
 - The blower head does not go in

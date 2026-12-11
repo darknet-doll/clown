@@ -168,8 +168,13 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 
 ## Log
 
-- 2026-12-11 | v1 coupons (bore + heart) | printed by darknetdoll; material, colour and
-  settings actually used not recorded | results pending (test card) | —
+- 2026-12-11 | v1 coupons (bore + heart) | printed in **purple**, not red; material and
+  settings not recorded | **bore: the kit head goes in from the back by hand and sits**
+  (darknetdoll: "fit I think", 3 photos). The 37.6 lip / 39.4 main bore takes the head
+  that bubble-housing v3's single bore refused. Heart: pixel grooves and stepped edge
+  show clearly in purple close up. Not yet checked: ring flush with the face, shake
+  test, hose on with the head seated, wand wheel turning without rubbing, caliper
+  numbers, detail at 1 m in red | partial pass
 
 ## Open
 
