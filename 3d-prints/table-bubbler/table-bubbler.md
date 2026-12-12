@@ -173,8 +173,13 @@ downloaded files stay out of git, like the bubble gun's.
   2026-12-11
 - **Solution: the bottle darknetdoll already has**, not a printed tank   <- darknetdoll
   2026-12-11
-- Own model, not a remix of either reference   <- both references are no-redistribution;
-  own geometry can live in this repo
+- **Next: a remix of the Unicorn Bubble Maker** (MakerWorld 1540324), with a bigger back
+  opening to slot everything through   <- darknetdoll 2026-12-11, after the heart print
+  ("doesn't work"). Was: own model, not a remix. The Unicorn is MakerWorld Standard
+  licence (personal use, no redistribution), so its files and every STL cut from them
+  stay out of git (`reference/unicorn/`, `versions/*unicorn*` in .gitignore); only the
+  cutting script and these notes are committed. The heart (v1–v3) stays as the own-model
+  fallback
 - Everything else: UNKNOWN (see Open)
 
 ## Print Settings
@@ -230,6 +235,14 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 
 ## Log
 
+- 2026-12-11 | heart with cradle (v2 or v3: which file not recorded) | printed in
+  **purple**; settings not recorded | head seated in the cradle from the back, hose on
+  the nipple, leads out the back (3 photos). The face shows a failed patch on the left
+  lobe (loose strands, missing top skin) and a gouge on the lower-right cell.
+  darknetdoll: **"doesn't work"**; which part didn't work was not said. At the same
+  time the blower was off the network (no route to 10.0.0.172; its battery read 3.44 V,
+  low, earlier that evening), so a flat battery may explain a dead motor | fail, cause unknown
+
 - 2026-12-11 | v1 coupons (bore + heart) | printed in **purple**, not red; material and
   settings not recorded | **bore: the kit head goes in from the back by hand and sits**
   (darknetdoll: "fit I think", 3 photos). The 37.6 lip / 39.4 main bore takes the head
@@ -240,6 +253,15 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
   rubbing: yes**. Not yet: caliper numbers, detail at 1 m in red | partial pass
 
 ## Open
+
+- **Unicorn remix: the files.** Not downloaded (needs a MakerWorld sign-in); darknetdoll
+  to save the model's STL/3MF into `reference/unicorn/`. Nothing about its back opening,
+  body cavity or head pocket is known until then
+- **Unicorn remix: "bigger back".** What must pass through it: the kit head (Ø 37.5 ring,
+  52.01 long, plus the gearbox and pump), pod housing v9 (82.8 × 57.6 × 42.2), or both?
+  And does the Unicorn's own tank stay, or does the bottle stay outside as in v2?
+- **Heart print "doesn't work":** which part — no bubbles, the motor didn't run, the
+  head didn't fit or hold, or the look (the failed face patch)?
 
 - **v1 bore coupon follow-ups:** is the ring proud of the face or sunk behind it, and by
   how much? When the head comes loose in the shake test, does it drop out the front or

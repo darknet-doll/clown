@@ -12,6 +12,10 @@ docs/tutorial/assemble
 3d-prints/*/reference/bubble-gun-toy/front-housing/
 3d-prints/*/reference/bubble-gun-toy/*.png
 3d-prints/*/reference/bubble-gun-toy/*.npz
+# Unicorn Bubble Maker (MakerWorld 1540324, same licence): the original files, and
+# anything cut from them (a remix is still their geometry). Only scripts and notes go in git.
+3d-prints/table-bubbler/reference/unicorn/
+3d-prints/table-bubbler/versions/*unicorn*
 
 # Third-party pre-sliced gcode (CC BY-NC-SA, redistributable, but 7.8 MB and
 # MK3S-only; re-downloadable from Printables model 1238124)
