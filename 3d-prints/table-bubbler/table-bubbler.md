@@ -139,6 +139,13 @@ table"
   hose should just go through at the back and be next to it or on top of box, whatever it
   takes". No change to the print. Nipple to cap ~100–120 by this route: longer than the kit's
   50–70 (untested, BUILD step 7). Render: `versions/table-bubbler-v6-gun-hose.png`
+- **Bin lid** (`export_v6_binlid.py` -> `versions/table-bubbler-v6-bin-lid.stl`, committed: own
+  geometry): a 2.0 plate on the bin's wall tops (65.8 × 90, from just behind the stand) with two
+  side skirts 1.2 × 5 that drop inside the long walls, 0.15 a side nominal   <- darknetdoll
+  2026-12-12: "lightly press fit inside the top, it doesnt have to retain super well". Skirts
+  stop 8 short of each end (the pod's leads and rocker) and sit in the pod's 1.7 side gap.
+  Front notch 22 × 10 (x −2 → 20) for the wires from the housing's back opening. Checked:
+  overlap with the base 0, with the pod 0. Print plate down, no supports
 - Base 65.8 × 151.5 × 80.2, 233 cm³. Checked: lid on base overlap 0; fill in the bore 3 mm³
   (the 0.6 fusing overlap)
 
@@ -413,6 +420,9 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
   in red from a metre away; the face side is flat (no elephant's foot at the hole)
 
 ## Log
+
+- 2026-12-12 | v6 gun base + lid | printed from `plates_v6.py`'s plate | darknetdoll: **"it
+  works"** | pass
 
 - 2026-12-11 | v5 heart (**the file before 2202e99**: 88466 triangles, 82522 mm³, grooves
   still running to the outline), lock ring, v3 tray, on one plate laid out by darknetdoll
