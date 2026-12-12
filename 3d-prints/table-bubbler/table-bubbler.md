@@ -122,6 +122,13 @@ Unicorn mount" and "our box, bigger back"
   bore/cradle print "doesn't work"; theirs is the designer's fit for this kit
 - **Their lock ring (obj_20, 1.0) screws onto the face**, 3 screws, standing 15 proud: its
   Ø 37.6 bore grips the kit ring   <- the same 37.6 as our v1 lip
+- **Screws: 3 × BT2×8**, the arm's bubble-holder screws (Bambu AA019, M2, Ø 3.5 head;
+  see bubble-housing.md)   <- darknetdoll 2026-12-11: "use the screws we used for the bubble
+  holder". Their ring had 7.6 under each head (Ø 2.15 through, Ø 4.2 recess from 7.6), so
+  an 8 mm screw reached 0.4 into the mouth's pilot; their notes say BT2×12
+- **Lock ring recesses deepened to 2.4** above its flange face (Ø 4.2): a BT2×8 now bites
+  5.6 into the mouth's Ø 1.9 × 8.4 pilot   <- the arm's holder: these screws in 8.6 pilots.
+  File `versions/table-bubbler-v5-unicorn-lockring-bt2x8.stl` (their ring: gitignored)
 - Mouth clocked as it sits on the unicorn: intake slots down, into the box   <- on the
   unicorn they face down under the chin
 - 6.2 mm³ of their mouth stood in front of the face plane: trimmed, so the face prints flat
@@ -278,9 +285,9 @@ run `export_v5.py` first. Renders: `versions/table-bubbler-v5-unicorn-{assembled
 | `versions/table-bubbler-v5-heart-unicorn-mouth.stl` (gitignored) | As exported: face on the bed | None expected: every wall vertical, the mouth's face on the bed | 140 × 151 × 32 |
 | `versions/table-bubbler-v5-box.stl` | As exported: upright | None (back opening top bridges 40.4) | 74.4 × 105.8 × 150 |
 | `versions/table-bubbler-v3-tray.stl` (unchanged) | As exported | None | 150 × 60 × 12 |
-| Lock ring, from the download (obj_20) | Their layout | as theirs | 58.8 × 15 |
+| `versions/table-bubbler-v5-unicorn-lockring-bt2x8.stl` (gitignored; their ring, recesses deepened) | As exported: flange face down | as theirs | 58.8 × 15 |
 
-Plus 3 screws for the lock ring: size UNKNOWN (their notes: BT2×12 for serviced parts).
+Plus 3 × BT2×8 self-tapping screws (Bambu AA019), the bubble holder's.
 
 What to check: the lock ring sits on the heart's face with its holes on the mouth's and
 screws down; the kit head goes in from behind and the lock ring grips its ring; **run the
@@ -376,7 +383,6 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 
 ## Open
 
-- **v5 lock ring screws:** size and length UNKNOWN; their notes say BT2×12 for serviced parts
 - **v5 lock ring proud 15 in front of the heart**: fine as a nozzle look, or recess it?
 - **v5 "left"**: read as the viewer's left, as in v4. Confirm
 - **Heart print "doesn't work"** (above): still not known what failed; v5 replaces the

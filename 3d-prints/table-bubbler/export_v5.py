@@ -17,7 +17,8 @@
 # Run from this folder (needs reference/unicorn/stl/ for the heart):
 #   uv run --with trimesh --with manifold3d --with shapely --with mapbox-earcut --with scipy \
 #       --with scikit-image --with rtree --with networkx --with pyvista python export_v5.py
-#   ->  versions/table-bubbler-v5-heart-unicorn-mouth.stl, versions/table-bubbler-v5-box.stl
+#   ->  versions/table-bubbler-v5-heart-unicorn-mouth.stl, versions/table-bubbler-v5-box.stl,
+#       versions/table-bubbler-v5-unicorn-lockring-bt2x8.stl (their lock ring, recesses deepened)
 #
 # Frames as v3: heart print frame (face on the bed at Z 0, Z into the part, viewer's right
 # = -X, up = +Y, bore axis X = Y = 0); world (x = viewer's right, y = depth, z = up).
@@ -44,6 +45,12 @@ CHEEK_Z1 = V3.RIB_Z1 + 2                  # cheeks only as deep as the ribs need
 BACK_CHAMFER = 12.0                       # back opening's top corners, 45 deg
 BACK_MARGIN = 3.0                         # back opening over the pod's height
 HOSE_SIDES = (-1,)                        # world -x: the viewer's left
+RING_UNDER_HEAD = 2.4                     # lock ring left under each screw head
+                                          # <- BT2x8 (the arm's bubble holder screws, AA019):
+                                          # their ring has 7.6 under the head, so an 8 mm screw
+                                          # reached 0.4 into the mouth's pilot. Now 5.6 bite
+                                          # into the Ø 1.9 x 8.4 pilot
+HEAD_POCKET_D = 4.2                       # their head recess (BT2 head is Ø 3.5)
 
 
 def mouth():
@@ -98,6 +105,21 @@ def heart():
     return U([Dif(part, cuts), mouth()])
 
 
+def lockring():
+    """Their lock ring, with the 3 screw-head recesses deepened for BT2x8."""
+    R = trimesh.load(glob.glob(f'{REF}/obj_20_*')[0])
+    R.apply_translation(-np.r_[R.bounds.mean(0)[:2], 0])
+    sec = R.section(plane_origin=[0, 0, 4.0], plane_normal=[0, 0, 1])
+    cs = [e.mean(0)[:2] for e in sec.discrete
+          if np.linalg.norm(e - e.mean(0), axis=1).mean() < 1.5 and np.linalg.norm(e.mean(0)[:2]) > 20]
+    assert len(cs) == 3, cs
+    cuts = []
+    for c in cs:
+        k = V1.cyl(HEAD_POCKET_D, RING_UNDER_HEAD, R.bounds[1][2] + 1); k.apply_translation((c[0], c[1], 0)); cuts.append(k)
+    print(f'lock ring: 3 head recesses deepened to {RING_UNDER_HEAD} above its flange face')
+    return Dif(R, cuts)
+
+
 def bx(x0, x1, y0, y1, z0, z1):
     return V3.bx(x0, x1, y0, y1, z0, z1)
 
@@ -141,7 +163,7 @@ def box():
 if __name__ == '__main__':
     import os
     os.makedirs('versions', exist_ok=True)
-    parts = {'heart-unicorn-mouth': heart(), 'box': box()}
+    parts = {'heart-unicorn-mouth': heart(), 'box': box(), 'unicorn-lockring-bt2x8': lockring()}
     for n, m in parts.items():
         assert m.is_watertight, n
         out = m.copy()
