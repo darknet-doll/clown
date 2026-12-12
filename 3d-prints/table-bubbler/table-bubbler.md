@@ -137,6 +137,13 @@ Unicorn mount" and "our box, bigger back"
 - Pixel frame round the hole moved out to R 30   <- v3's R 22.5 would sit under the lock
   ring's Ø 58.8 flange. Grooves widened 0.02 a side where the frame touches cell grooves at
   points (they extruded as 4-face edges)
+- Face grooves stop 1.0 short of the heart's outline   <- grid lines on the outline left a
+  0.6 lip with nothing under it all round (349 mm², v3 had it too); Bambu flagged the v5
+  heart "floating cantilever". Now 21 mm². What's left is the grooves' and drips' ceilings
+  inside the face: short bridges (1.2 and 5 wide), no supports
+- Mouth placed by its face plane fitted to the face's own vertices   <- the rounded facet
+  normal tilted it 0.26°
+- Bambu project with both plates laid out: `plates_v5.py` -> `versions/table-bubbler-v5-unicorn-plates.3mf`
 - Heart: 140 × 151 × 32, 83 cm³
 - **Box back opened for the pod**: the full inside width 64.4, floor to 45.2 (pod 42.2 + 3),
   top corners chamfered 12   <- "make the back bigger to slot everything through"; replaces

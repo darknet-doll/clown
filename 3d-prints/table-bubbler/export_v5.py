@@ -57,10 +57,17 @@ def mouth():
     """Their mouth face and tube, in the heart's print frame, clocked as on the unicorn."""
     B, T, _ = V4.head_placement(np.zeros(3))
     up = T[:3, :3].T @ np.array([0, 0, 1.0])         # world up, in their head frame
-    f = -MOUTH_N / np.linalg.norm(MOUTH_N)           # into the head = into the heart (+Z)
+    # the face plane fitted to the face's own vertices: the rounded normal tilted it 0.26
+    # deg, lifting one side 0.25 off the bed (Bambu: "floating cantilever")
+    for fc, fn, fa in zip(B.facets, B.facets_normal, B.facets_area):
+        if fa > 900 and fn @ MOUTH_N > 0.99: face = B.vertices[np.unique(B.faces[fc])]
+    ctr = face.mean(0); nrm = np.linalg.svd(face - ctr)[2][2]; nrm *= np.sign(nrm @ MOUTH_N)
+    f = -nrm                                         # into the head = into the heart (+Z)
     u = up - (up @ f) * f; u /= np.linalg.norm(u)
     r = np.cross(f, u)                               # viewer's right
-    M = np.eye(4); M[:3, :3] = np.vstack([-r, u, f]); M[:3, 3] = -M[:3, :3] @ (MOUTH_C + MOUTH_N * 1.0)
+    centre = MOUTH_C + MOUTH_N * 1.0                 # the Ø 56 circle's centre, on the face
+    centre = centre - ((centre - ctr) @ nrm) * nrm   # ...exactly on the fitted plane
+    M = np.eye(4); M[:3, :3] = np.vstack([-r, u, f]); M[:3, 3] = -M[:3, :3] @ centre
     head = B.copy(); head.apply_transform(M)
     keep = V1.cyl(2 * MOUTH_R, 0.0, MOUTH_D, sections=180)
     m = trimesh.boolean.intersection([head, keep], engine='manifold')
@@ -97,6 +104,9 @@ def heart():
     grooves = unary_union(lines).intersection(face).union(frame.intersection(body2d))
     grooves = grooves.buffer(0.02, join_style=2)   # the R30 frame touches cell grooves at
                                                    # points; extruded, those are 4-face edges
+    grooves = grooves.intersection(body2d.buffer(-1.0, join_style=2))   # grid lines on the
+                                                   # outline left a 0.6 lip with nothing under
+                                                   # it all round (Bambu: floating cantilever)
     drips = V3.drips_on_face(st).intersection(V3.heart_poly()) \
         .difference(sbox(-80, 0, 80, V3.ZTOP - 6 * V3.CELL + 1))
 
