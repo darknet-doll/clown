@@ -104,3 +104,14 @@ python3 ~/Library/Arduino15/packages/esp32/hardware/esp32/<version>/tools/espota
 Enabled on purpose. A Mac looks up `bubbler.local` for both IPv4 and IPv6; with
 IPv4 only, the IPv6 half went unanswered and every lookup stalled 3–5 s. With it
 on, the Mac connects over IPv6 link-local and a request takes ~0.03 s.
+
+## LED effects from the booth
+
+`GET /led?fx=…&c=RRGGBB,…` sets the strip's effect until the next `/led` or a reboot:
+`pulse` (colours in turn, `beat` ms each), `blink` (`rate` ms per on+off), `siren`, `solid`,
+`flash` (a siren for `ms`, then back), or `auto` (the built-in embers and fire). The Inferno
+photobooth sends its Govee lights' look through it, so the strip pulses, blinks and sirens with
+them, and sets `auto` again when the booth quits (Photobooth `booth/bubbler.py`, `Look`).
+
+The run cap is 30 s (was 10): the booth keeps one run going from the countdown to the last
+photo and through a print by re-sending a 2.5 s `/fire` every second.

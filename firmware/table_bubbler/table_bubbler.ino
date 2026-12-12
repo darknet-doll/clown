@@ -14,7 +14,16 @@
 //                      MAX_RUN_MS). The run ends on its own: if WiFi drops
 //                      mid-run, the blower still stops on time
 //   GET /stop          blower off now
-//   GET /status        JSON: battery, firing, latches, rssi, uptime
+//   GET /led?fx=F&c=RRGGBB,...   the strip's effect, until the next /led or a
+//                      reboot (the photo booth sends its lights' look):
+//                        auto   the built-in embers / fire (the default)
+//                        pulse  each colour in turn, bright then dim, beat=ms each
+//                        blink  c's first colour on / off, rate=ms per on+off
+//                        siren  blocks of the first two colours swapping fast
+//                        solid  c's first colour
+//                        flash  a siren in c for ms=N, then back to the effect
+//                               it interrupted (the shutter)
+//   GET /status        JSON: battery, firing, latches, rssi, uptime, fx
 //
 // Network: joins the WiFi in secrets.h. No secrets.h, or it can't join within
 // STA_TIMEOUT_MS, and it starts its own network instead (AP_SSID, see below)
@@ -60,9 +69,11 @@ constexpr uint32_t STA_TIMEOUT_MS   = 15000;
 
 // Runs. Every run ends by itself; MAX_RUN_MS caps one continuous run however
 // it was started, so a stuck Pi script or a jammed switch can't empty the
-// bottle onto the table.
+// bottle onto the table. 30 s, was 10: the booth keeps one run going from the
+// countdown to the last photo, and through a print, re-sending a short /fire
+// every second; 10 s cut those mid-session (2026-12-11).
 constexpr uint32_t DEFAULT_RUN_MS   = 3000;
-constexpr uint32_t MAX_RUN_MS       = 10000;
+constexpr uint32_t MAX_RUN_MS       = 30000;
 
 // Motor — identical to clown_arm. Pulsed at 5 Hz, 50%, each burst kickstarted.
 constexpr uint8_t  MOTOR_RUN_DUTY  = 230;
@@ -126,6 +137,19 @@ uint32_t releaseStart = 0;
 bool     remoteActive = false;
 uint32_t remoteStart  = 0;
 uint32_t remoteMs     = 0;
+
+// The strip's effect, set over the network (/led). FX_AUTO is the built-in look.
+enum Fx : uint8_t { FX_AUTO, FX_PULSE, FX_BLINK, FX_SIREN, FX_SOLID };
+constexpr uint8_t FX_MAX_COLOURS = 4;
+Fx       fx         = FX_AUTO;
+CRGB     fxC[FX_MAX_COLOURS] = {CRGB::Red, CRGB::Black, CRGB::Black, CRGB::Black};
+uint8_t  fxN        = 1;
+uint16_t fxPeriod   = 800;     // pulse: ms per colour; blink: ms per on+off
+uint32_t fxStart    = 0;
+// A shutter flash: a siren in its own colours over whatever fx is, until flashEnd.
+bool     flashOn    = false;
+CRGB     flashC[2]  = {CRGB::White, CRGB::Green};
+uint32_t flashEnd   = 0;
 
 bool     trigStable   = false;
 bool     trigLastRaw  = false;
@@ -283,6 +307,51 @@ static void renderReleasing() {
   leds[NUM_LEDS - 1] |= CHSV(THEME_HUE, 200, v);
 }
 
+// The booth's effects. Pulse and blink take whole-strip colours at full
+// brightness; the power cap in setup() dims them to what the boost can give.
+constexpr uint8_t  PULSE_LOW       = 51;    // the dim half of a pulse beat, 20%: the Govee's low
+constexpr uint8_t  SIREN_BLOCK     = 12;    // pixels per siren block
+constexpr uint16_t SIREN_SWAP_MS   = 140;
+
+static void renderSiren(const CRGB &a, const CRGB &b, uint32_t now) {
+  bool swap = (now / SIREN_SWAP_MS) & 1;
+  for (int i = 0; i < NUM_LEDS; i++) {
+    bool first = ((i / SIREN_BLOCK) & 1) ^ swap;
+    leds[i] = first ? a : b;
+  }
+}
+
+// True if the booth's effect drew the frame; false leaves it to the built-in look.
+static bool renderFx() {
+  uint32_t now = millis();
+  if (flashOn) {
+    if ((int32_t)(now - flashEnd) < 0) { renderSiren(flashC[0], flashC[1], now); return true; }
+    flashOn = false;
+  }
+  uint32_t t = now - fxStart;
+  switch (fx) {
+    case FX_AUTO:
+      return false;
+    case FX_PULSE: {
+      uint32_t beat = t / fxPeriod;
+      CRGB c = fxC[beat % fxN];
+      if ((t % fxPeriod) >= fxPeriod / 2) c.nscale8_video(PULSE_LOW);
+      fill_solid(leds, NUM_LEDS, c);
+      return true;
+    }
+    case FX_BLINK:
+      fill_solid(leds, NUM_LEDS, (t % fxPeriod) < fxPeriod / 2 ? fxC[0] : CRGB::Black);
+      return true;
+    case FX_SIREN:
+      renderSiren(fxC[0], fxN > 1 ? fxC[1] : CRGB::Black, now);
+      return true;
+    case FX_SOLID:
+      fill_solid(leds, NUM_LEDS, fxC[0]);
+      return true;
+  }
+  return false;
+}
+
 // Status lives on pixel 0, in blue: red and orange are the theme, so a red
 // warning would vanish into it.
 static void overlayLowBattery() {
@@ -322,6 +391,8 @@ static String statusJson() {
   s += ",\"rssi\":" + String(apMode ? 0 : WiFi.RSSI());
   s += ",\"uptime_s\":" + String(now / 1000);
   s += ",\"max_run_ms\":" + String(MAX_RUN_MS);
+  static const char *const FX_NAMES[] = {"auto", "pulse", "blink", "siren", "solid"};
+  s += ",\"fx\":\"" + String(FX_NAMES[fx]) + "\"";
   s += "}";
   return s;
 }
@@ -358,6 +429,68 @@ static void handleFire() {
   sendJson(200, s);
 }
 
+// "ff0000,00eb10" -> colours; returns how many were read (0: none or a bad one).
+static uint8_t parseColours(const String &arg, CRGB *out, uint8_t max) {
+  uint8_t n = 0;
+  int from = 0;
+  while (n < max && from <= (int)arg.length()) {
+    int comma = arg.indexOf(',', from);
+    String hex = arg.substring(from, comma < 0 ? arg.length() : comma);
+    hex.trim();
+    if (hex.startsWith("#")) hex.remove(0, 1);
+    if (hex.length() != 6) return 0;
+    for (unsigned i = 0; i < hex.length(); i++) if (!isxdigit((unsigned char)hex[i])) return 0;
+    uint32_t v = strtoul(hex.c_str(), nullptr, 16);
+    out[n++] = CRGB((v >> 16) & 0xFF, (v >> 8) & 0xFF, v & 0xFF);
+    if (comma < 0) break;
+    from = comma + 1;
+  }
+  return n;
+}
+
+static void handleLed() {
+  String name = server.hasArg("fx") ? server.arg("fx") : "auto";
+  if (name == "auto") {
+    fx = FX_AUTO;
+    flashOn = false;
+    sendJson(200, "{\"ok\":true,\"fx\":\"auto\"}");
+    return;
+  }
+  CRGB c[FX_MAX_COLOURS];
+  uint8_t n = server.hasArg("c") ? parseColours(server.arg("c"), c, FX_MAX_COLOURS) : 0;
+  if (n == 0) {
+    sendJson(400, "{\"ok\":false,\"error\":\"c: one to four RRGGBB colours, comma-separated\"}");
+    return;
+  }
+  if (name == "flash") {
+    long ms = server.hasArg("ms") ? server.arg("ms").toInt() : 1500;
+    flashC[0] = c[0];
+    flashC[1] = n > 1 ? c[1] : CRGB::Black;
+    flashEnd  = millis() + (uint32_t)constrain(ms, 100L, 10000L);
+    flashOn   = true;
+    sendJson(200, "{\"ok\":true,\"fx\":\"flash\"}");
+    return;
+  }
+  Fx next;
+  if      (name == "pulse") next = FX_PULSE;
+  else if (name == "blink") next = FX_BLINK;
+  else if (name == "siren") next = FX_SIREN;
+  else if (name == "solid") next = FX_SOLID;
+  else {
+    sendJson(400, "{\"ok\":false,\"error\":\"fx: auto, pulse, blink, siren, solid or flash\"}");
+    return;
+  }
+  long period = next == FX_BLINK ? 300 : 800;
+  if (server.hasArg("beat")) period = server.arg("beat").toInt();
+  if (server.hasArg("rate")) period = server.arg("rate").toInt();
+  for (uint8_t i = 0; i < n; i++) fxC[i] = c[i];
+  fxN      = n;
+  fxPeriod = (uint16_t)constrain(period, 60L, 10000L);
+  if (next != fx) fxStart = millis();   // the same fx again keeps its phase
+  fx = next;
+  sendJson(200, "{\"ok\":true}");
+}
+
 static void handleStop() {
   remoteActive = false;
   if (trigStable) trigSpent = true;   // a held switch has to be let go first
@@ -391,6 +524,7 @@ static void setupServer() {
   server.on("/", HTTP_GET, []() { server.send_P(200, "text/html", PAGE); });
   server.on("/fire", HTTP_GET, handleFire);
   server.on("/stop", HTTP_GET, handleStop);
+  server.on("/led", HTTP_GET, handleLed);
   server.on("/status", HTTP_GET, []() { sendJson(200, statusJson()); });
   server.onNotFound([]() { sendJson(404, "{\"ok\":false,\"error\":\"not found\"}"); });
   server.begin();
@@ -527,11 +661,16 @@ void loop() {
       break;
   }
 
-  switch (state) {
-    case IDLE:      renderIdle();      break;
-    case FIRING:    renderFiring();    break;
-    case RELEASING: renderReleasing(); break;
-    case LOCKOUT:   renderLockout();   break;
+  if (state == RELEASING && millis() - releaseStart >= RELEASE_FADE_MS) state = IDLE;   // also when an fx hides the fade
+  if (state == LOCKOUT) {
+    renderLockout();                       // battery cutoff wins over any effect
+  } else if (!renderFx()) {
+    switch (state) {
+      case IDLE:      renderIdle();      break;
+      case FIRING:    renderFiring();    break;
+      case RELEASING: renderReleasing(); break;
+      case LOCKOUT:   break;
+    }
   }
   overlayLowBattery();
 
