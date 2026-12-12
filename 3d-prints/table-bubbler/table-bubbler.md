@@ -1,9 +1,9 @@
-# Table Bubbler — v4 (Unicorn remix, not yet printed)
+# Table Bubbler — v5 (pixel heart front, Unicorn mouth mount, not yet printed)
 
-A tabletop bubble machine. **v4 is a remix of the Unicorn Bubble Maker** (MakerWorld
-1540324): their head holds the kit's blower at its original size; their body, 1.35x,
-holds everything else, slid in through an opening in its back. v1–v3 were our own dripping
-pixel heart (blower through the hole, a box behind); kept below as the own-model fallback. Fired over WiFi by a Pi (first pass: a Mac stands
+A tabletop bubble machine. **v5: our dripping pixel heart in front, holding the blower with
+the Unicorn Bubble Maker's mouth mount** (MakerWorld 1540324: its mouth face and tube, and its
+lock ring); our box behind, its back open for the pod. v4 (the whole Unicorn, body 1.35x)
+was superseded the same day: the heart is the front darknetdoll wants. Fired over WiFi by a Pi (first pass: a Mac stands
 in), with the palm microswitch kept as a manual fire button. Firmware: [firmware/table_bubbler/](../../firmware/table_bubbler/).
 
 Reuses Arm 1's electronics as they are: the pod board in its sealed
@@ -110,7 +110,36 @@ downloaded files stay out of git, like the bubble gun's.
 
 ## Spec
 
-### v4: Unicorn remix  <- darknetdoll 2026-12-11: "make a changed version of the unicorn one",
+### v5: heart front, Unicorn mouth mount  <- darknetdoll 2026-12-11: "is it the heart in the
+front instead of the unicorn? its the same front design we want"; then picked "heart face,
+Unicorn mount" and "our box, bigger back"
+
+- Script: `export_v5.py` (renders: `render_v5.py`, gitignored). Heart, ribs, drips, grooves,
+  tray and box layout are v3's (`export_v3.py`)
+- **Blower held by their mouth, not our bore**: their head's mouth face (Ø 56, Ø 45 opening,
+  lug notches, 3 screw holes) and the tube behind it (Ø 46 inside, intake slots), kept to
+  30 behind the face, fused into a Ø 56.2 hole through the heart   <- the heart's own
+  bore/cradle print "doesn't work"; theirs is the designer's fit for this kit
+- **Their lock ring (obj_20, 1.0) screws onto the face**, 3 screws, standing 15 proud: its
+  Ø 37.6 bore grips the kit ring   <- the same 37.6 as our v1 lip
+- Mouth clocked as it sits on the unicorn: intake slots down, into the box   <- on the
+  unicorn they face down under the chin
+- 6.2 mm³ of their mouth stood in front of the face plane: trimmed, so the face prints flat
+- **Cradle block gone; two side cheeks** (|x| 28.6 → 32, 60 high, to 32 behind the face)
+  carry v3's ribs   <- a block round the tube would wall in its intake slots
+- Pixel frame round the hole moved out to R 30   <- v3's R 22.5 would sit under the lock
+  ring's Ø 58.8 flange. Grooves widened 0.02 a side where the frame touches cell grooves at
+  points (they extruded as 4-face edges)
+- Heart: 140 × 151 × 32, 83 cm³
+- **Box back opened for the pod**: the full inside width 64.4, floor to 45.2 (pod 42.2 + 3),
+  top corners chamfered 12   <- "make the back bigger to slot everything through"; replaces
+  v3's 44 × 44 rocker window. Top bridges 40.4
+- **Hose slot on the viewer's left only** (world −x)   <- "bottle tube on the left". v3 had
+  one in each wall
+- Everything else in the box as v3 (walls 5 with the rib grooves, floor 3, low front, pod on
+  the floor with its two Velcro strap slots, drain)
+
+### v4: Unicorn remix (superseded by v5 the same day, never printed)  <- darknetdoll 2026-12-11: "make a changed version of the unicorn one",
 "make sure we can make it big enough to slot everything we've built and then have the bottle
 tube on the left"
 
@@ -240,7 +269,25 @@ tube on the left"
 
 ## Print Settings
 
-v4 (suggested, not yet printed): PETG (their designer's choice for the body; solution
+v5 (suggested, not yet printed): as v3 for the heart and box (PETG suggested, 0.4 nozzle,
+0.2 layers, 3 walls, 15% infill). The heart file holds their geometry, so it is gitignored:
+run `export_v5.py` first. Renders: `versions/table-bubbler-v5-unicorn-{assembled,cutaway}.png`.
+
+| File | Orientation | Supports | Size |
+|---|---|---|---|
+| `versions/table-bubbler-v5-heart-unicorn-mouth.stl` (gitignored) | As exported: face on the bed | None expected: every wall vertical, the mouth's face on the bed | 140 × 151 × 32 |
+| `versions/table-bubbler-v5-box.stl` | As exported: upright | None (back opening top bridges 40.4) | 74.4 × 105.8 × 150 |
+| `versions/table-bubbler-v3-tray.stl` (unchanged) | As exported | None | 150 × 60 × 12 |
+| Lock ring, from the download (obj_20) | Their layout | as theirs | 58.8 × 15 |
+
+Plus 3 screws for the lock ring: size UNKNOWN (their notes: BT2×12 for serviced parts).
+
+What to check: the lock ring sits on the heart's face with its holes on the mouth's and
+screws down; the kit head goes in from behind and the lock ring grips its ring; **run the
+motor**: bubbles at the usual rate; the heart's ribs drop into the box; the pod slides in
+through the back; the hose leaves by the left slot.
+
+v4 (superseded by v5, never printed): suggested, not yet printed): PETG (their designer's choice for the body; solution
 reaches it), 0.4 nozzle, 0.2 layers. Run `export_v4_unicorn.py` first: the files are not in git.
 Renders: `versions/table-bubbler-v4-unicorn-{assembled,cutaway}.png`.
 
@@ -329,6 +376,11 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 
 ## Open
 
+- **v5 lock ring screws:** size and length UNKNOWN; their notes say BT2×12 for serviced parts
+- **v5 lock ring proud 15 in front of the heart**: fine as a nozzle look, or recess it?
+- **v5 "left"**: read as the viewer's left, as in v4. Confirm
+- **Heart print "doesn't work"** (above): still not known what failed; v5 replaces the
+  bore and cradle on the guess that the fit was it
 - **v4 "left"**: read as the viewer's left, facing the unicorn (its own right). Confirm
 - **v4 hoof sockets**: the cut-out opened their floors into the cavity; hooves need glue
 - **v4 pod retention**: rails only. Velcro round the middle rail through the pod's strap
