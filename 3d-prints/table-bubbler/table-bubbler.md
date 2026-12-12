@@ -377,7 +377,8 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
   warning, sliced OK | fit and function as 2202e99 (the later file changes only the face
   edge and a 0.26° mouth tilt); expect rough strands where grid lines meet the outline.
   Tests sent (kit head in from behind, ring grips the kit ring, 3 × BT2×8 into the mouth,
-  tray water test) | results pending
+  tray water test) | darknetdoll: **"it doesnt work"**; what failed not said. Asked about
+  using the bubble arm's screwed two-half gun housing instead | fail, cause unknown
 
 - 2026-12-11 | heart with cradle (v2 or v3: which file not recorded) | printed in
   **purple**; settings not recorded | head seated in the cradle from the back, hose on
