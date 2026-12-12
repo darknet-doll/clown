@@ -371,6 +371,14 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
 
 ## Log
 
+- 2026-12-11 | v5 heart (**the file before 2202e99**: 88466 triangles, 82522 mm³, grooves
+  still running to the outline), lock ring, v3 tray, on one plate laid out by darknetdoll
+  (the box on another plate, not printed) | printed; Bambu showed the "floating cantilever"
+  warning, sliced OK | fit and function as 2202e99 (the later file changes only the face
+  edge and a 0.26° mouth tilt); expect rough strands where grid lines meet the outline.
+  Tests sent (kit head in from behind, ring grips the kit ring, 3 × BT2×8 into the mouth,
+  tray water test) | results pending
+
 - 2026-12-11 | heart with cradle (v2 or v3: which file not recorded) | printed in
   **purple**; settings not recorded | head seated in the cradle from the back, hose on
   the nipple, leads out the back (3 photos). The face shows a failed patch on the left
