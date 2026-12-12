@@ -133,7 +133,8 @@ table"
 - **Pod bin behind**, open top: inside 61.0 × 86.2 (pod v9 57.6 × 82.8 + 1.7 a side), walls and
   floor 2.4, 46.6 tall. Pod dropped in long way, leads forward. 28-wide notch in the back wall
   from 10 up for the rocker; Ø 6 drain
-- **Hose and motor leads leave through the housing's own back opening** (the gun's oblong
+- **Hose and motor leads leave through the housing's own back opening** (off-centre because the
+  gun's motor end fills the other side behind 33.5; the rocker notch below is ours, centred on the pod) (the gun's oblong
   pass-through, ~10 × 21, centred ~9 right of the axis seen from the front, 70 → 91 up),
   then to the bottle on the table beside the bin, on that side   <- darknetdoll 2026-12-11: "the
   hose should just go through at the back and be next to it or on top of box, whatever it
@@ -145,7 +146,9 @@ table"
   2026-12-12: "lightly press fit inside the top, it doesnt have to retain super well". Skirts
   stop 8 short of each end (the pod's leads and rocker) and sit in the pod's 1.7 side gap.
   Front notch 22 × 10 (x −2 → 20) for the wires from the housing's back opening. Checked:
-  overlap with the base 0, with the pod 0. Print plate down, no supports
+  overlap with the base 0, with the pod 0. Print plate down, no supports. Print file is the
+  fitted lid turned over about its long axis   <- the first export was built skirts-up and
+  would have put the notch on the wrong side once turned over
 - Base 65.8 × 151.5 × 80.2, 233 cm³. Checked: lid on base overlap 0; fill in the bore 3 mm³
   (the 0.6 fusing overlap)
 

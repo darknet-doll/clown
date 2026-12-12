@@ -27,12 +27,13 @@ LID_Y0 = 61.5       # the stand's back face is at y 61: stop just behind it
 
 
 def lid():
+    """As fitted, world frame: plate on the wall tops (z 0 -> 2 here), skirts hanging down."""
     plate = bx(-OHW, OHW, LID_Y0, Y_OUT1, 0, PLATE_T)
     skirts = []
     for s in (-1, 1):
         x_out = s * (IW / 2 - FIT)
         x0, x1 = sorted((x_out, x_out - s * SKIRT_T))
-        skirts.append(bx(x0, x1, Y_IN0 + SKIRT_END, Y_IN1 - SKIRT_END, PLATE_T - 0.01, PLATE_T + SKIRT_H))
+        skirts.append(bx(x0, x1, Y_IN0 + SKIRT_END, Y_IN1 - SKIRT_END, -SKIRT_H, 0.01))
     m = U([plate] + skirts)
     nx0, nx1, nd = NOTCH
     m = D(m, [bx(nx0, nx1, LID_Y0 - 1, LID_Y0 + nd, -1, PLATE_T + 1)])
@@ -42,7 +43,9 @@ def lid():
 if __name__ == '__main__':
     m = lid()
     assert m.is_watertight
-    # print frame: plate on the bed, skirts up (they hang down into the bin when fitted)
+    # print frame: turned over about the long (y) axis, plate on the bed, skirts up. A turn, not
+    # a mirror: the wire notch must land back under the housing's opening (+x) when fitted
+    m.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [0, 1, 0]))
     m.apply_translation(-m.bounds[0])
     m.export('versions/table-bubbler-v6-bin-lid.stl')
     print('bin inside', round(IW, 1), 'x', round(IL, 1), '| lid', np.round(m.extents, 1),
