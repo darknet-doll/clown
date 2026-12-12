@@ -1,8 +1,9 @@
-# Table Bubbler — v3 (full build, thin heart, not yet printed)
+# Table Bubbler — v4 (Unicorn remix, not yet printed)
 
-A tabletop bubble machine, theme **inferno**, shaped as a dripping pixel heart. The
-kit's blower head fires through the hole in the heart, pointing forwards; everything else
-slots into one open box behind it. Fired over WiFi by a Pi (first pass: a Mac stands
+A tabletop bubble machine. **v4 is a remix of the Unicorn Bubble Maker** (MakerWorld
+1540324): their head holds the kit's blower at its original size; their body, 1.35x,
+holds everything else, slid in through an opening in its back. v1–v3 were our own dripping
+pixel heart (blower through the hole, a box behind); kept below as the own-model fallback. Fired over WiFi by a Pi (first pass: a Mac stands
 in), with the palm microswitch kept as a manual fire button. Firmware: [firmware/table_bubbler/](../../firmware/table_bubbler/).
 
 Reuses Arm 1's electronics as they are: the pod board in its sealed
@@ -10,6 +11,23 @@ Reuses Arm 1's electronics as they are: the pod board in its sealed
 themed shell is a box around proven parts, not a new electronics enclosure.
 
 ## Ground Truth
+
+### Unicorn Bubble Maker (measured from its STLs in `reference/unicorn/stl/`, 2026-12-11; gitignored)
+
+Frame: the body as their plate lays it out (upright, floor at Z 0); the unicorn faces −Y.
+
+| What | Value | From |
+|---|---|---|
+| Body (obj_13 `Cut008.0`) | 118.6 × 94.9 × 93.2, 190 cm³ printed; 435 cm³ filled outline | bounds, volume |
+| Body inside: one tank, double-walled, with a keyhole passage column up the middle | Ø ~18 + a small lobe | Z sections |
+| Inside at 1.0, 2.4 wall | Y 80, X 83 at Z 40; Y 74, X 80 at Z 50 (centre lines) | filled outline, eroded |
+| Head seat: flat on the body's top over the passage | 29.3 × 32.7, normal (0, 0.106, 0.994), centre (496.4, 111.4, 85.3); 3 openings through it | largest facets |
+| Head (obj_14 `Cut008.1`) | 69.7 × 85.6 × 75.9 | bounds |
+| Head neck face | 28.8 × 31.2, normal (0, 0.279, −0.96) in their frame | facet |
+| Head on the seat, snout forward | contact 0.12 cm³; snout points 20° up (0, −0.94, 0.34) | boolean, as placed |
+| Mouth: 56 OD face; lock ring (obj_20) screws on with 3 screws | lock ring bore 37.6–37.8 = the kit ring (37.5) | sections |
+| Back of the body: tank filler | Ø 24, Ø 30 counterbore (their gasket), screw lid obj_12 Ø 36.9 | sections |
+| Other files | horn, 2 eyes, 2 pupils, mane (covers the head's top window), tail, 4 hooves, battery lid + buffer, switch + box, gasket | file names |
 
 ### Kit blower head (from [bubble-housing.md](../bubble-housing/bubble-housing.md), calipers 2026-10-05)
 
@@ -91,6 +109,44 @@ downloaded files stay out of git, like the bubble gun's.
 - **Pod's USB-C is sealed in:** first flash before boxing, OTA after that
 
 ## Spec
+
+### v4: Unicorn remix  <- darknetdoll 2026-12-11: "make a changed version of the unicorn one",
+"make sure we can make it big enough to slot everything we've built and then have the bottle
+tube on the left"
+
+- Script: `export_v4_unicorn.py` (renders: `render_v4_unicorn.py`). It reads their STLs and
+  writes `versions/table-bubbler-v4-unicorn-*`, all gitignored
+- **Head and its parts at 1.0** (head, lock ring, horn, eyes, pupils, mane)   <- the head's
+  blower pocket and the lock ring are sized for this kit by the designer; scaling them would
+  mean rebuilding a fit we haven't measured. The heart's own bore only held "mostly"
+- **Body 1.35x**, scaled about its floor centre (496.5, 120, 0)   <- 1.34 is the smallest
+  that takes the pod (with the back opening); 1.0 is 80 long inside, the pod 82.8
+- Body outside: 160.2 × 121.8 × 119.6; 102.3 cm³
+- Hooves, tail, back lid: 1.35x, to match the body
+- **Tank, passage column and double walls cut out**: one cavity, wall 2.4   <- the bottle
+  stays outside (v2 spec); the cavity is the electronics bay. Cut-out measured from the body's
+  raw outline, not a closed one: closing bridged the seam between the front legs and the cut
+  went through it
+- **Seat kept at 1.0**: their seat flat, its 3 openings and 10 below it, in a Ø 39 disc; a
+  2.4 plate carries it out to the bigger flat round it   <- so the 1.0 head's neck lands on
+  the face it was made for
+- **Head path carved**: the head's shape, dropped along the seat normal 0.15 → 16, plus 0.3
+  each side, cut from the body (0.75 cm³ of lip)   <- the bigger body's lips in front of and
+  behind the seat rose into the 1.0 head (0.77 cm³ overlap). After: 0.04 cm³ (contact)
+- **Pod: flat, long axis front to back, rocker end at the back**   <- flat front-to-back
+  needs the least scale (1.34) of the four ways round; the rocker faces the opening
+- Pod on 3 rails 6 wide, floor to Z 14.9   <- lower down the belly is narrower than the pod
+- Pod Y 84.0 → 167.8 (0.5 clearance a side); 12 in front of it for its leads
+- **Back opening**: 62.6 wide × 47.2 high (pod section + 2 a side), sill Z 12.9, top
+  corners chamfered 12 at 45°   <- the top bridges 38.6 instead of 62.6. Cut straight back
+  from where the pod first meets the wall (Y 83)
+- **Hose hole: Ø 10, on the viewer's left** (−X, facing the unicorn), Y 99.8, Z 60.8, beside
+  the seat's passage   <- "bottle tube on the left"; read as the left of someone facing it.
+  `HOSE_SIDE = 1` puts it on the other side. Ø 10 takes the 5 OD hose by hand
+- Hose route: nipple → head's neck → seat passage → down inside → hose hole → bottle
+- Motor and strip leads: down the seat passage to the pod's front end
+
+### v1–v3: the pixel heart
 
 - Blower points **forwards**, box behind it   <- darknetdoll 2026-12-11
 - Pod: pod housing v9 as-is, inside the back of the box   <- reuses a sealed, tested
@@ -184,6 +240,25 @@ downloaded files stay out of git, like the bubble gun's.
 
 ## Print Settings
 
+v4 (suggested, not yet printed): PETG (their designer's choice for the body; solution
+reaches it), 0.4 nozzle, 0.2 layers. Run `export_v4_unicorn.py` first: the files are not in git.
+Renders: `versions/table-bubbler-v4-unicorn-{assembled,cutaway}.png`.
+
+| File | Scale | Orientation | Supports | Size |
+|---|---|---|---|---|
+| `versions/table-bubbler-v4-unicorn-body.stl` | 1.35 | As exported: upright, floor on the bed (their layout) | UNKNOWN what theirs needed; the back opening's top bridges 38.6 | 160 × 122 × 120 |
+| `versions/table-bubbler-v4-unicorn-hoof-{back,front}-{1,2}.stl` | 1.35 | As exported | as theirs | |
+| `versions/table-bubbler-v4-unicorn-tail.stl`, `-lid.stl` | 1.35 | As exported | as theirs | |
+| From the download: head (obj_14), lock ring (obj_20), horn (obj_1), eyes (obj_3, obj_7), pupils (obj_4, obj_6), mane (obj_5) | 1.0 | Their layout | as theirs | |
+
+Not printed: battery lid and buffer, switch and switch box, gasket (the pod has its own
+cell and rocker; no tank).
+
+What to check: the head sits on the seat without rocking and the mane closes it; the kit
+head goes into the head and the lock ring screws on over its ring; **run the motor**: bubbles
+at the usual rate; the pod slides in on the rails through the back and the rocker reaches;
+the hose threads through the left hole and pushes onto the nipple.
+
 v3 (suggested, not yet printed): as v2. Only the heart changed (slab 6, drips stop 1
 above the point so the STL has no four-face edges; checked by reloading the STL). Box
 and tray are v2's, re-exported with the box sitting 12 further forward against the
@@ -253,6 +328,16 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
   rubbing: yes**. Not yet: caliper numbers, detail at 1 m in red | partial pass
 
 ## Open
+
+- **v4 "left"**: read as the viewer's left, facing the unicorn (its own right). Confirm
+- **v4 hoof sockets**: the cut-out opened their floors into the cavity; hooves need glue
+- **v4 pod retention**: rails only. Velcro round the middle rail through the pod's strap
+  channels? Untested
+- **v4 back port** (their tank filler, Ø 32 at 1.35): closed with the scaled lid, or left
+  open as a vent or a window for the strip?
+- **v4 strip**: where the LEDs go on the unicorn, and how its leads leave the pod
+- **v4 hose length**: nipple to bottle ~150 by this route; the kit pump fed their tank in the
+  body, so a body-length run is theirs too, but 150 is still untested (BUILD step 7)
 
 - **Unicorn remix: the files.** Not downloaded (needs a MakerWorld sign-in); darknetdoll
   to save the model's STL/3MF into `reference/unicorn/`. Nothing about its back opening,
