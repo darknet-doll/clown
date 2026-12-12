@@ -1,4 +1,8 @@
-# Table Bubbler — v5 (pixel heart front, Unicorn mouth mount, not yet printed)
+# Table Bubbler — v6 (the arm's gun housing on a stand, pod bin behind; not yet printed)
+
+**v6, 2026-12-11:** after the v5 heart print "doesnt work" and time running short, the
+blower sits in the bubble arm's two-half gun housing (the one that works on the arm), on a
+plain stand with an open bin behind it for the pod. Earlier versions below.
 
 A tabletop bubble machine. **v5: our dripping pixel heart in front, holding the blower with
 the Unicorn Bubble Maker's mouth mount** (MakerWorld 1540324: its mouth face and tube, and its
@@ -109,6 +113,29 @@ downloaded files stay out of git, like the bubble gun's.
 - **Pod's USB-C is sealed in:** first flash before boxing, OTA after that
 
 ## Spec
+
+### v6: the arm's gun housing on a stand  <- darknetdoll 2026-12-11: "can we make that and then
+have a bottom base behind it ... make it as simple as possible ... the box that we made for
+circuits ... we can just dump into a bottom. all the opening needs to do is be able to sit on a
+table"
+
+- Script: `export_v6.py`. Input: the arm's housing halves, `../bubble-housing/reference/
+  bubble-gun-toy/front-housing/front-housing-{bottom-01,top-02}.stl` (plain, no Velcro slots).
+  Outputs gitignored (`versions/*gun*`: derived from the no-redistribution gun model)
+- **Base = the housing's bottom half (cradle), split face up, fused to a stand**: filled from
+  the table up to the cradle's underside. One print, no screws between stand and cradle
+- **Blower axis (split face) 80 above the table**   <- clears the wand wheel; the bottle cap
+  should sit at or below it (Constraints). Change `H` if the bottle needs it higher
+- Intake-slot side (world −x) filled only 14 either side of the centre line, so its air slots
+  stay open; the other side and the front 13 (the screw ears) are filled full width
+- **Lid = the arm's lid, unchanged**, 2 × BT2×8 down through its ears into the cradle's ears
+  <- the arm's fixing. Pilots re-drilled Ø 1.8 × 8.6 (the fill had closed their bottoms)
+- **Pod bin behind**, open top: inside 61.0 × 86.2 (pod v9 57.6 × 82.8 + 1.7 a side), walls and
+  floor 2.4, 46.6 tall. Pod dropped in long way, leads forward. 28-wide notch in the back wall
+  from 10 up for the rocker; Ø 6 drain
+- Base 65.8 × 151.5 × 80.2, 233 cm³. Checked: lid on base overlap 0; fill in the bore 3 mm³
+  (the 0.6 fusing overlap)
+
 
 ### v5: heart front, Unicorn mouth mount  <- darknetdoll 2026-12-11: "is it the heart in the
 front instead of the unicorn? its the same front design we want"; then picked "heart face,
@@ -283,6 +310,16 @@ tube on the left"
 
 ## Print Settings
 
+v6 (suggested, not yet printed): PLA or PETG, 0.4 nozzle, 0.2 layers, 3 walls, 15% infill.
+
+| File | Orientation | Supports |
+|---|---|---|
+| `versions/table-bubbler-v6-gun-base.stl` (gitignored) | As exported: stand on the bed, cradle open upwards | Tree (auto), build plate only: 229 mm² steeper than 45°, under the cradle on the slot side |
+| `versions/table-bubbler-v6-gun-lid.stl` (gitignored; the arm's lid) | As exported: split face on the bed | Tree, in the bore tunnel (as on the arm) |
+
+Plus 2 × BT2×8. Render: `versions/table-bubbler-v6-gun-render.png`.
+
+
 v5 (suggested, not yet printed): as v3 for the heart and box (PETG suggested, 0.4 nozzle,
 0.2 layers, 3 walls, 15% infill). The heart file holds their geometry, so it is gitignored:
 run `export_v5.py` first. Renders: `versions/table-bubbler-v5-unicorn-{assembled,cutaway}.png`.
@@ -398,6 +435,8 @@ What to check: step-by-step card `versions/table-bubbler-v1-test-card.png`
   rubbing: yes**. Not yet: caliper numbers, detail at 1 m in red | partial pass
 
 ## Open
+
+- **v6 axis height 80**: is the bottle cap at or below it? If not, raise `H` or lower the bottle
 
 - **v5 lock ring proud 15 in front of the heart**: fine as a nozzle look, or recess it?
 - **v5 "left"**: read as the viewer's left, as in v4. Confirm

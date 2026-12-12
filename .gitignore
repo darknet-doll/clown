@@ -37,3 +37,4 @@ firmware/table_bubbler/secrets.h
 
 # arduino-cli build output (binaries carry WiFi credentials from secrets.h)
 firmware/*/build/
+3d-prints/table-bubbler/versions/*gun*
