@@ -102,8 +102,8 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
   - **2026-12-12: on the Pi's Inferno booth.** Bubbles lagged: WiFi modem sleep (ping
     avg 103 ms, timeouts at −74 dBm). `WiFi.setSleep(false)`, **reflashed over WiFi**:
     ping avg ~20 ms, a request ~0.05 s
-  - **2026-12-12: full-power spin-up (0.7 s) + strip only mirrors the Govee lights**
-    (embers / comet removed, `auto` = dark). Compiles; **NOT YET FLASHED**: the
+  - **2026-12-12: full-power spin-up (0.7 s); strip mirrors the booth's lights, and on its
+    own is steady red, flashing red while firing** (embers / comet removed); new `chase` fx. Compiles; **NOT YET FLASHED**: the
     bubbler dropped off WiFi mid-session and stayed off 6+ min. Flash with espota
     (README) once it's back. Booth side (Photobooth `bubbler.py`) is pushed to the Pi
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before

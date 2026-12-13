@@ -16,8 +16,9 @@
 //   GET /stop          blower off now
 //   GET /led?fx=F&c=RRGGBB,...   the strip's effect, until the next /led or a
 //                      reboot (the photo booth sends its lights' look):
-//                        auto   dark (the default): the strip shows only what
-//                               the booth sends, mirroring its Govee lights
+//                        auto   the default: steady red, flashing red while
+//                               the blower runs
+//                        chase  blocks of the first two colours running along
 //                        pulse  each colour in turn, bright then dim, beat=ms each
 //                        blink  c's first colour on / off, rate=ms per on+off
 //                        siren  blocks of the first two colours swapping fast
@@ -135,9 +136,9 @@ bool     remoteActive = false;
 uint32_t remoteStart  = 0;
 uint32_t remoteMs     = 0;
 
-// The strip's effect, set over the network (/led). FX_AUTO is dark: the strip only
-// mirrors the Govee lights the booth drives (2026-12-12; the embers and fire comet are gone).
-enum Fx : uint8_t { FX_AUTO, FX_PULSE, FX_BLINK, FX_SIREN, FX_SOLID };
+// The strip's effect, set over the network (/led). FX_AUTO is its own default: steady
+// red, flashing red while the blower runs (2026-12-12; the embers and fire comet are gone).
+enum Fx : uint8_t { FX_AUTO, FX_PULSE, FX_BLINK, FX_SIREN, FX_SOLID, FX_CHASE };
 constexpr uint8_t FX_MAX_COLOURS = 4;
 Fx       fx         = FX_AUTO;
 CRGB     fxC[FX_MAX_COLOURS] = {CRGB::Red, CRGB::Black, CRGB::Black, CRGB::Black};
@@ -259,6 +260,16 @@ static void stopFiring(uint32_t now) {
 constexpr uint8_t  PULSE_LOW       = 51;    // the dim half of a pulse beat, 20%: the Govee's low
 constexpr uint8_t  SIREN_BLOCK     = 12;    // pixels per siren block
 constexpr uint16_t SIREN_SWAP_MS   = 140;
+constexpr uint8_t  CHASE_BLOCK     = 6;     // pixels per chase block
+constexpr uint16_t CHASE_STEP_MS   = 40;    // one pixel along per step
+constexpr uint16_t AUTO_BLINK_MS   = 300;   // the default's flashing red, ms per on+off (the booth's countdown rate)
+const CRGB         AUTO_RED        = CRGB(255, 0, 0);
+
+// The default, when the booth sends nothing: steady red, flashing while the blower runs.
+static void renderDefault(uint32_t now) {
+  bool flashing = state == FIRING && (now % AUTO_BLINK_MS) >= AUTO_BLINK_MS / 2;
+  fill_solid(leds, NUM_LEDS, flashing ? CRGB::Black : AUTO_RED);
+}
 
 static void renderSiren(const CRGB &a, const CRGB &b, uint32_t now) {
   bool swap = (now / SIREN_SWAP_MS) & 1;
@@ -295,6 +306,12 @@ static bool renderFx() {
     case FX_SOLID:
       fill_solid(leds, NUM_LEDS, fxC[0]);
       return true;
+    case FX_CHASE: {                         // blocks of the first two colours running along the strip
+      uint32_t step = t / CHASE_STEP_MS;
+      CRGB b = fxN > 1 ? fxC[1] : CRGB::Black;
+      for (int i = 0; i < NUM_LEDS; i++) leds[i] = (((i + NUM_LEDS - step % NUM_LEDS) / CHASE_BLOCK) & 1) ? b : fxC[0];
+      return true;
+    }
   }
   return false;
 }
@@ -338,7 +355,7 @@ static String statusJson() {
   s += ",\"rssi\":" + String(apMode ? 0 : WiFi.RSSI());
   s += ",\"uptime_s\":" + String(now / 1000);
   s += ",\"max_run_ms\":" + String(MAX_RUN_MS);
-  static const char *const FX_NAMES[] = {"auto", "pulse", "blink", "siren", "solid"};
+  static const char *const FX_NAMES[] = {"auto", "pulse", "blink", "siren", "solid", "chase"};
   s += ",\"fx\":\"" + String(FX_NAMES[fx]) + "\"";
   s += "}";
   return s;
@@ -423,8 +440,9 @@ static void handleLed() {
   else if (name == "blink") next = FX_BLINK;
   else if (name == "siren") next = FX_SIREN;
   else if (name == "solid") next = FX_SOLID;
+  else if (name == "chase") next = FX_CHASE;
   else {
-    sendJson(400, "{\"ok\":false,\"error\":\"fx: auto, pulse, blink, siren, solid or flash\"}");
+    sendJson(400, "{\"ok\":false,\"error\":\"fx: auto, pulse, blink, siren, solid, chase or flash\"}");
     return;
   }
   long period = next == FX_BLINK ? 300 : 800;
@@ -618,7 +636,7 @@ void loop() {
   if (state == LOCKOUT) {
     renderLockout();                       // battery cutoff wins over any effect
   } else if (!renderFx()) {
-    FastLED.clear();                       // no effect from the booth: dark (it mirrors the Govee lights only)
+    renderDefault(millis());               // nothing from the booth: steady red, flashing while firing
   }
   overlayLowBattery();
 
