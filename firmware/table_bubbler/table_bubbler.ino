@@ -16,7 +16,8 @@
 //   GET /stop          blower off now
 //   GET /led?fx=F&c=RRGGBB,...   the strip's effect, until the next /led or a
 //                      reboot (the photo booth sends its lights' look):
-//                        auto   the built-in embers / fire (the default)
+//                        auto   dark (the default): the strip shows only what
+//                               the booth sends, mirroring its Govee lights
 //                        pulse  each colour in turn, bright then dim, beat=ms each
 //                        blink  c's first colour on / off, rate=ms per on+off
 //                        siren  blocks of the first two colours swapping fast
@@ -81,27 +82,24 @@ constexpr uint8_t  MOTOR_KICK_DUTY = 255;
 constexpr uint16_t MOTOR_KICK_MS   = 80;
 constexpr uint16_t MOTOR_PULSE_PERIOD_MS = 200;
 constexpr uint16_t MOTOR_PULSE_ON_MS     = 100;
+// Each run starts steady at full for this long, then pulses: at 50% the blower
+// took noticeably longer to make the first bubbles after the booth's countdown
+// began (2026-12-12). Steady runs showed no cell sag on the bench.
+constexpr uint16_t MOTOR_SPINUP_MS       = 700;
 constexpr uint32_t MOTOR_PWM_HZ    = 20000;
 constexpr uint8_t  MOTOR_PWM_BITS  = 8;
 
 // Strip, optional. One straight run, pixel 0 at the box, the last pixel at the
 // nozzle. With nothing on J2 the data line just goes nowhere — harmless.
-// Inferno look: embers at idle, a white-hot comet cooling to deep red as it
-// travels to the nozzle, an orange flare on release.
 // Length unknown (cut from the 300-LED roll), so drive the whole roll: data for
 // pixels past the end of a shorter piece just goes nowhere. Trim to the real
-// count once known so the comet lands on the last pixel.
+// count once known.
 constexpr int      NUM_LEDS        = 300;
 // Strip current cap. 300 px at full white is ~18 A; the MT3608 on one cell
 // manages ~1 A at 5 V, less with the blower running. FastLED dims to fit.
 constexpr uint32_t STRIP_LIMIT_MA  = 800;
 constexpr uint8_t  MAX_BRIGHTNESS  = 180;
-constexpr uint8_t  IDLE_BRIGHTNESS = 40;
-constexpr uint16_t COMET_TRAVEL_MS = 250;   // match the blower's spin-up
-constexpr uint16_t COMET_REPEAT_MS = 320;
 constexpr uint16_t RELEASE_FADE_MS = 400;
-constexpr uint8_t  COMET_FADE      = 64;
-constexpr uint8_t  THEME_HUE       = 12;    // orange-red, for the release flare
 constexpr uint8_t  FRAME_MS        = 16;
 
 // Battery — identical thresholds and latch behaviour to clown_arm.
@@ -130,7 +128,6 @@ enum State : uint8_t { IDLE, FIRING, RELEASING, LOCKOUT };
 State state = IDLE;
 
 uint32_t fireStart    = 0;
-uint32_t cometStart   = 0;
 uint32_t releaseStart = 0;
 
 // Network run request. remoteMs counts from remoteStart.
@@ -138,7 +135,8 @@ bool     remoteActive = false;
 uint32_t remoteStart  = 0;
 uint32_t remoteMs     = 0;
 
-// The strip's effect, set over the network (/led). FX_AUTO is the built-in look.
+// The strip's effect, set over the network (/led). FX_AUTO is dark: the strip only
+// mirrors the Govee lights the booth drives (2026-12-12; the embers and fire comet are gone).
 enum Fx : uint8_t { FX_AUTO, FX_PULSE, FX_BLINK, FX_SIREN, FX_SOLID };
 constexpr uint8_t FX_MAX_COLOURS = 4;
 Fx       fx         = FX_AUTO;
@@ -243,7 +241,6 @@ static bool wantFire(uint32_t now) {
 static void startFiring(uint32_t now) {
   state      = FIRING;
   fireStart  = now;
-  cometStart = now;
   setMotor(MOTOR_KICK_DUTY);
 }
 
@@ -256,56 +253,6 @@ static void stopFiring(uint32_t now) {
 // ---------------------------------------------------------------------------
 // Lights
 // ---------------------------------------------------------------------------
-
-static void renderIdle() {
-  // Embers: each pixel flickers on its own between dark red and orange.
-  for (int i = 0; i < NUM_LEDS; i++) {
-    uint8_t heat = inoise8(i * 60, millis() / 4) / 3;   // 0..85: red to orange
-    leds[i] = HeatColor(heat);
-    leds[i].nscale8_video(IDLE_BRIGHTNESS);
-  }
-}
-
-static void renderFiring() {
-  uint32_t now = millis();
-  fadeToBlackBy(leds, NUM_LEDS, COMET_FADE);
-  // Whole strip flares while firing, so a long strip reads as fire and not as
-  // one fast speck. The comet rides on top.
-  for (int i = 0; i < NUM_LEDS; i++) {
-    uint8_t heat = 90 + scale8(inoise8(i * 40, now / 2), 110);   // red to yellow
-    leds[i] |= HeatColor(heat);
-  }
-  if (now - cometStart >= COMET_REPEAT_MS) cometStart = now;
-
-  uint32_t age = now - cometStart;
-  if (age <= COMET_TRAVEL_MS && NUM_LEDS > 1) {
-    float t   = (float)age / COMET_TRAVEL_MS;
-    float pos = t * (NUM_LEDS - 1);
-    // White-hot at the box, cooling to deep red by the nozzle.
-    CRGB head = HeatColor((uint8_t)(255 - 170 * t));
-    int   lo   = (int)pos;
-    float frac = pos - lo;
-    CRGB a = head; a.nscale8_video((uint8_t)(255 * (1.0f - frac)));
-    leds[lo] += a;
-    if (lo + 1 < NUM_LEDS) {
-      CRGB b = head; b.nscale8_video((uint8_t)(255 * frac));
-      leds[lo + 1] += b;
-    }
-  }
-
-  // Nozzle pixel burns once the first comet has landed.
-  if (now - fireStart >= COMET_TRAVEL_MS) {
-    leds[NUM_LEDS - 1] |= HeatColor(160 + (inoise8(0, now / 2) >> 2));
-  }
-}
-
-static void renderReleasing() {
-  uint32_t age = millis() - releaseStart;
-  if (age >= RELEASE_FADE_MS) { state = IDLE; return; }
-  fadeToBlackBy(leds, NUM_LEDS, 40);
-  uint8_t v = 255 - (uint8_t)(255UL * age / RELEASE_FADE_MS);
-  leds[NUM_LEDS - 1] |= CHSV(THEME_HUE, 200, v);
-}
 
 // The booth's effects. Pulse and blink take whole-strip colours at full
 // brightness; the power cap in setup() dims them to what the boost can give.
@@ -650,7 +597,9 @@ void loop() {
       } else if (!want) {
         stopFiring(now);
       } else {
-        setMotor(pulsedMotorDuty(now - fireStart));
+        uint32_t runMs = now - fireStart;
+        setMotor(runMs < MOTOR_SPINUP_MS ? MOTOR_KICK_DUTY
+                                         : pulsedMotorDuty(runMs - MOTOR_SPINUP_MS));
       }
       break;
 
@@ -669,12 +618,7 @@ void loop() {
   if (state == LOCKOUT) {
     renderLockout();                       // battery cutoff wins over any effect
   } else if (!renderFx()) {
-    switch (state) {
-      case IDLE:      renderIdle();      break;
-      case FIRING:    renderFiring();    break;
-      case RELEASING: renderReleasing(); break;
-      case LOCKOUT:   break;
-    }
+    FastLED.clear();                       // no effect from the booth: dark (it mirrors the Govee lights only)
   }
   overlayLowBattery();
 

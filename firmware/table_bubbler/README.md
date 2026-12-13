@@ -1,18 +1,18 @@
 # table_bubbler
 
 The pod board as a tabletop bubble machine, fired over WiFi. Same pins and blower
-drive as `clown_arm` (pulsed 5 Hz, kickstarted, same battery cutoff). The costume
+drive as `clown_arm` (pulsed 5 Hz, kickstarted, same battery cutoff), except each run
+starts with 0.7 s steady at full (`MOTOR_SPINUP_MS`) so the first bubbles come sooner. The costume
 firmware is untouched.
 
 - Something on the network asks for a run → the blower runs that long, then stops
   by itself
 - The palm microswitch still works as a manual fire button
-- Every run is capped at **10 s** (`MAX_RUN_MS`), however it started
-- Optional strip on J2: ember glow at idle; on fire the whole strip flares and a
-  white-hot comet runs along it, cooling to red. Set for the full 300-LED roll
-  (`NUM_LEDS`) with strip current capped at 0.8 A — trim to the real count so the
-  comet lands on the last pixel.
-  Battery status shows **blue** on pixel 0 (red would vanish into the theme)
+- Every run is capped at **30 s** (`MAX_RUN_MS`), however it started
+- Optional strip on J2: dark on its own; it shows only what the booth sends, mirroring
+  the Govee lights (2026-12-12: the ember glow and fire comet are gone). Set for the
+  full 300-LED roll (`NUM_LEDS`) with strip current capped at 0.8 A — trim to the real count.
+  Battery status shows **blue** on pixel 0
 
 ## Before flashing
 
@@ -116,9 +116,9 @@ late. Off, ping averages ~20 ms and a request ~0.05 s. Costs some idle current.
 
 `GET /led?fx=…&c=RRGGBB,…` sets the strip's effect until the next `/led` or a reboot:
 `pulse` (colours in turn, `beat` ms each), `blink` (`rate` ms per on+off), `siren`, `solid`,
-`flash` (a siren for `ms`, then back), or `auto` (the built-in embers and fire). The Inferno
-photobooth sends its Govee lights' look through it, so the strip pulses, blinks and sirens with
-them, and sets `auto` again when the booth quits (Photobooth `booth/bubbler.py`, `Look`).
+`flash` (a siren for `ms`, then back), or `auto` (dark). Every photobooth sends its Govee lights' look through it, so the strip
+pulses, blinks and sirens with them, and when the booth quits it shows what the Govee lights go
+back to (Photobooth `booth/bubbler.py`, `Look`).
 
 The run cap is 30 s (was 10): the booth keeps one run going from the countdown to the last
 photo and through a print by re-sending a 2.5 s `/fire` every second.
