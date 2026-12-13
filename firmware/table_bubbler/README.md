@@ -105,6 +105,13 @@ Enabled on purpose. A Mac looks up `bubbler.local` for both IPv4 and IPv6; with
 IPv4 only, the IPv6 half went unanswered and every lookup stalled 3–5 s. With it
 on, the Mac connects over IPv6 link-local and a request takes ~0.03 s.
 
+## WiFi sleep off
+
+`WiFi.setSleep(false)` when joining a router. With the default modem sleep the
+radio woke only at the router's beacons: ping from the Pi averaged 103 ms (7–163),
+and at −74 dBm some booth requests ran past its 2 s timeout, so the bubbles came
+late. Off, ping averages ~20 ms and a request ~0.05 s. Costs some idle current.
+
 ## LED effects from the booth
 
 `GET /led?fx=…&c=RRGGBB,…` sets the strip's effect until the next `/led` or a reboot:

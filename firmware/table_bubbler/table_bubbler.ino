@@ -614,6 +614,10 @@ void setup() {
     WiFi.enableIPv6();
     WiFi.setAutoReconnect(true);
     WiFi.begin(WIFI_SSID, WIFI_PASS);
+    // No modem sleep: with it the radio wakes only at the router's beacons, so every
+    // request from the booth sat ~100 ms per round trip (ping 7-163 ms) and, at -74 dBm,
+    // some ran past the booth's 2 s timeout and the bubbles came late.
+    WiFi.setSleep(false);
     staStart = millis();
   }
   setupServer();
