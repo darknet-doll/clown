@@ -103,9 +103,10 @@ Where each arm stands, newest first. Steps refer to [BUILD.md](BUILD.md) and the
     avg 103 ms, timeouts at −74 dBm). `WiFi.setSleep(false)`, **reflashed over WiFi**:
     ping avg ~20 ms, a request ~0.05 s
   - **2026-12-12: full-power spin-up (0.7 s); strip mirrors the booth's lights, and on its
-    own is steady red, flashing red while firing** (embers / comet removed); new `chase` fx. Compiles; **NOT YET FLASHED**: the
-    bubbler dropped off WiFi mid-session and stayed off 6+ min. Flash with espota
-    (README) once it's back. Booth side (Photobooth `bubbler.py`) is pushed to the Pi
+    own is steady red, flashing red while firing** (embers / comet removed); new `chase` fx. **Flashed over WiFi**
+    (2nd try; the 1st timed out while it kept dropping off WiFi at −73 dBm). Booth side
+    (Photobooth `bubbler.py`) pushed to the Pi, which now looks `bubbler.local` up once:
+    the lookup took 5–19 s and held the blower's keep-alive back
   - Board MAC `ac:27:6e:7c:d7:2c` (ESP32-C3 rev v0.4) — check it with esptool before
     flashing, to be sure which XIAO is on the cable
 - **Kit blower separated from its switch** for the bench test
